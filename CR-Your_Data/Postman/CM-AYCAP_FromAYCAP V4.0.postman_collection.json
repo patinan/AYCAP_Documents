@@ -1,0 +1,1292 @@
+{
+  "info": {
+    "_postman_id": "4e8b8ab3-dc1b-4c66-a047-c6f42ef56601",
+    "name": "CM-AYCAP_FromAYCAP V4.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1698738"
+  },
+  "item": [
+    {
+      "name": "AuthenCM",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = JSON.parse(responseBody);\r",
+              "postman.setEnvironmentVariable(\"access_token\", jsonData.access_token);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "aycap",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "locus123",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/oauth/token",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "oauth",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Generate Smart Link ( In Progress )",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "type": "text",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"profile\": {\n    \"accNo\": \"11111111\",\n    \"birthDate\": \"31/01/1999\",\n    \"citizenNo\": \"1111111111119\",\n    \"consentTypeCode\": [\n      \"xsell\"\n    ],\n    \"custKey\": \"1\",\n    \"email\": \"test@gmail.com\",\n    \"firstNameEn\": \"Arnon\",\n    \"firstNameTh\": \"อานนท์\",\n    \"gender\": \"M\",\n    \"lastNameEn\": \"Jaidee\",\n    \"lastNameTh\": \"ใจดี\",\n    \"mobile\": \"0877777777\",\n    \"nationality\": \"Thai\",\n    \"passportNo\": \"A611111111111\",\n    \"proceedBy\": \"Test\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-master/gen-smart-link",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-master",
+            "gen-smart-link"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QueryConsentMaster",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"consentId\": null,\n    // \"consentTypeCode\": [\"101\"],  \n    \"consentVersion\": null,\n    \"langCode\": \"\",\n    \"entityCode\": [],\n    \"proceedBy\": null,\n    \"companyCode\": null,\n    \"insurerCode\": null,\n    \"consentStatus\": \"A\", // Y = Active (default) , N = Inactive , A=All Status\n    \"effectiveDate\": null, // 20/12/2021\n    \"latestVersion\": \"Y\"\n    // \"consentChannel\": [\"UCHOOSE\", \"MERLIN\"]\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-master/query",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-master",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QueryConsentMaster-2",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"latestVersion\": \"Y\",\n    \"consentChannel\": [\n        \"UCHOOSE\"\n    ],\n    \"consentTypeCode\": [\n        \"03\"\n    ],\n    \"entityCode\": [\n        \"AYCAP\"\n    ]\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-master/query",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-master",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QueryConsentGroup",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"entityCode\": null,\n  \"groupVersion\": \"PP001\",\n  \"templateId\": \"PP001\",\n  \"productCode\": null,\n  \"consentChannel\": [\"CM-WS\", \"SIMPLE-APP\"],\n  \"activeFlag\": \"Y\",\n  \"latestGroup\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-group/query",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-group",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QueryConsentProfile",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"customerKey\": \"PP011\",\n    \"accountNo\": \"PP011\",\n    \"consentTypeCode\": null,\n    \"entityCode\": null,\n    \"profileTypeCode\":null\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/query",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QueryConsentProfileDataProvider",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            },
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"customerKey\": \"PP013\",\n    \"accountNo\": \"PP013\",\n    \"consentTypeCode\": [\n        \"401\",\n        \"402\"\n    ],\n    \"entityCode\": [\n        \"AYCAP\"\n    ],\n    \"dataConsumer\": [\n        \"kbank\"\n    ],\n    \"logging\": \"Y\",\n    \"requestByChannel\": \"MERLIN\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile-your-data/query",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile-your-data",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QueryConsentProfileIns",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"customerKey\": \"TOEY002\",\n    \"accountNo\": \"2\",\n    \"consentTypeCode\": null,\n    \"entityCode\": [\"\"],\n    \"profileTypeCode\": [\"INSURANCE_INSURED\", \"INSURANCE_BUYER\"]\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/query",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QueryReconsent",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"customerKey\": \"PPRECONSENT\",\n    \"accountNo\": \"PPRECONSENT\",\n    \"channelCode\": \"MERLIN\",\n    \"forceFlag\": \"A\",\n    \"consentTypeCode\": [\"09\"],\n    \"entityCode\": [\"AYCAP\"]\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/reconsent/query",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "reconsent",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QueryReconsent Copy",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"customerKey\": \"A03_23012059\",\n    \"accountNo\": \"A03_23012055\",\n    \"channelCode\": \"MERLIN\",\n    \"forceFlag\": null,\n    \"consentTypeCode\": null,\n    \"entityCode\": [\"AYCAP\", \"GCS\", \"KCC\", \"TCS\"]\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/reconsent/query",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "reconsent",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QueryReconsent Copy",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"customerKey\": \"A03_23012059\",\n    \"accountNo\": \"A03_23012055\",\n    \"channelCode\": \"MERLIN\",\n    \"forceFlag\": null,\n    \"consentTypeCode\": null,\n    \"entityCode\": [\"AYCAP\", \"GCS\", \"KCC\", \"TCS\"]\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/reconsent/query",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "reconsent",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SaveConsentMaster-OldStyle",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"consentMaster\": {\n        \"consentId\": null,\n        \"consentTypeCode\": \"101\",\n        \"defaultLang\": \"TH\",\n        \"description\": \"NMC 101\",\n        \"consentVersion\": \"3.0.5\",\n        \"commuFlag\": \"N\",\n        \"inActiveFlag\": \"N\",\n        \"required\": \"N\",\n        \"consentOptType\": \"OPT_IN\",\n        \"effectiveDate\": \"15/02/2026\",\n        \"proceedBy\": \"PPTEST\",\n        \"system\": \"CARD\",\n        \"reconsentFlag\": \"Y\",\n        \"consentCompanyList\": [\n            {\n                \"companyCode\": \"KGIB\",\n                \"insurerCode\": \"KGIB\",\n                \"insurerNameTh\": \"ทดสอบ NMC 15/08\",\n                \"insurerNameEn\": \"Test NMC 15/08\",\n                \"businessTypeCode\": \"001\",\n                \"seq\": 1\n            }\n        ],\n        \"consentContentList\": [\n            {\n                \"contentHtml\": \"<p>ความยินยอมในการเปิดเผยข้อมูล</p>\",\n                \"contentText\": \"ความยินยอมในการเปิดเผยข้อมูล\",\n                \"langCode\": \"TH\"\n            },\n            {\n                \"contentHtml\": \"<p>Cross selling KS group</p>\",\n                \"contentText\": \"Cross selling KS Group\",\n                \"langCode\": \"EN\"\n            }\n        ],\n        \"consentEntityList\": [\n            {\n                \"entityCode\": \"AYCAP\",\n                \"entityFullNameTh\": \"บริษัท อยุธยา แคปปิตอล เซอร์วิสเซส จำกัด\",\n                \"entityFullNameEn\": \"Ayudhya Capital Services Company Limited\"\n            }\n        ]\n    }\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-master/save",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-master",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SaveConsentMaster-NewStyle",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"consentMaster\": {\n        \"consentId\": null,\n        \"consentTypeCode\": \"101\",\n        \"defaultLang\": \"TH\",\n        \"description\": \"NMC 101\",\n        \"consentVersion\": \"3.0.6\",\n        \"commuFlag\": \"N\",\n        \"inActiveFlag\": \"N\",\n        \"required\": \"N\",\n        \"consentOptType\": \"OPT_IN\",\n        \"effectiveDate\": \"15/01/2026\",\n        \"proceedBy\": \"PPTEST\",\n        \"system\": \"CARD\",\n        \"reconsentFlag\": \"Y\",\n        \"consentCompanyList\": [\n            {\n                \"companyCode\": \"KGIB\",\n                \"insurerCode\": \"KGIB\",\n                \"insurerNameTh\": \"ทดสอบ NMC 15/08\",\n                \"insurerNameEn\": \"Test NMC 15/08\",\n                \"businessTypeCode\": \"001\",\n                \"seq\": 1\n            }\n        ],\n        \"consentChannelGroupList\": [\n            {\n\t\t\t\t\"channelCodeList\": \"SMS,CM-Batch\",\n\t\t\t\t\"subjectEn\": \"Consent for Information Disclosure via Internet System Method\",\n\t\t\t\t\"subjectTh\": \"ความยินยอมในการเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเตอร์เน็ต\",\n\t\t\t\t\"consentContentList\": [\n\t\t\t\t\t{\n\t\t\t\t\t\t\"langCode\": \"TH\",\n\t\t\t\t\t\t\"contentText\": \"<p><strong>เงื่อนไขการให้ความยินยอมเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ต</strong></p><p><br></p><p>เจ้าพนักงานทราบดีว่า การให้ความยินยอมผ่านระบบอินเทอร์เน็ตดังกล่าวมีลักษณะเป็น “ข้อมูลอิเล็กทรอนิกส์” และเป็นข้อความที่ได้สร้าง ส่ง รับ เก็บรักษา หรือประมวลผลด้วยวิธีทางอิเล็กทรอนิกส์ซึ่งจะมีผลเป็นการให้ความยินยอมในการเปิดเผยหรือใช้ข้อมูลของข้าพเจ้า ตามกฎหมายว่าด้วยการประกอบธุรกิจข้อมูลเครดิต และข้าพเจ้าจะไม่ยกเลิกเพิกถอนหรือปฏิเสธความยินยอมนี้ เพราะเหตุที่เป็นข้อมูล อิเล็กทรอนิกส์</p><p><br></p><p><br></p><p><strong>ความยินยอมในการเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ต</strong></p><p><br></p><p>ความยินยอมนี้จัดทำขึ้นด้วยความสมัครใจของข้าพเจ้าและส่งผ่านระบบอินเทอร์เน็ตให้แก่ บริษัทข้อมูลเครดิตแห่งชาติ จำกัด (บริษัท) เพื่อเป็นหลักฐานว่า ข้าพเจ้าตกลงยินยอมให้บริษัท ข้อมูลเครดิตแห่งชาติจำกัด (บริษัท) เปิดเผยหรือให้ข้อมูลของข้าพเจ้าแก่บริษัท เจเนอรัลคาร์ดเซอร์วิสเซส จำกัด ซึ่งเป็นสมาชิกหรือผู้ใช้บริการของบริษัทเพื่อประโยชน์ในการวิเคราะห์สินเชื่อ การออกบัตรเครดิต ตามคำขอสินเชื่อ/ขอออกบัตรเครดิตของข้าพเจ้าที่ให้ไว้กับบริษัทดังกล่าวขั้นต้น รวมทั้งเพื่อประโยชน์ในการทบทวนสินเชื่อ ต่ออายุสัญญาสินเชื่อ/บัตรเครดิต การบริหารและป้องกันความเสี่ยงตามข้อกำหนดของธนาคารแห่งประเทศไทย และให้ถือว่าความยินยอมเปิดเผยข้อมูลที่ทำขึ้นผ่านระบบอินเทอร์เน็ตนี้ เมื่อประมวลผลและจัดพิมพ์ขึ้นจากข้อมูลอิเล็กทรอนิกส์แล้ว ไม่ว่าในรูปแบบใดๆ เป็นหลักฐานในการให้ความยินยอมด้วยตนเองของข้าพเจ้าเช่นเดียวกัน อนึ่ง ก่อนให้ความยินยอม ข้าพเจ้าได้ทราบถึงวิธีการและเงื่อนไขของวิธีการให้ความยินยอมในการเปิดเผยหรือให้ข้อมูลผ่านระบบอินเทอร์เน็ต ซึ่งระบุไว้ด้านบนของความยินยอมนี้อย่างชัดเจนแล้ว</p><p><br></p><p><br></p><p><strong style=\\\"color: rgb(187, 187, 187);\\\">หมายเหตุ : </strong><span style=\\\"color: rgb(187, 187, 187);\\\">ข้อมูลที่บริษัท ข้อมูลเครดิตแห่งชาติ จำกัด เปิดเผยให้แก่สถาบันการเงินที่เป็นสมาชิกหรือผู้ใช้บริการ เป็นเพียงองค์ประกอบหนึ่งในการพิจารณาสินเชื่อของสถาบันการเงินแต่การเปิดเผยข้อมูลดังกล่าวเป็นสิทธิของเจ้าของข้อมูลที่จะให้ความยินยอมหรือไม่ก็ได้</span></p>\",\n\t\t\t\t\t\t\"contentHtml\": \"<p><strong>เงื่อนไขการให้ความยินยอมเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ต</strong></p><p><br></p><p>เจ้าพนักงานทราบดีว่า การให้ความยินยอมผ่านระบบอินเทอร์เน็ตดังกล่าวมีลักษณะเป็น “ข้อมูลอิเล็กทรอนิกส์” และเป็นข้อความที่ได้สร้าง ส่ง รับ เก็บรักษา หรือประมวลผลด้วยวิธีทางอิเล็กทรอนิกส์ซึ่งจะมีผลเป็นการให้ความยินยอมในการเปิดเผยหรือใช้ข้อมูลของข้าพเจ้า ตามกฎหมายว่าด้วยการประกอบธุรกิจข้อมูลเครดิต และข้าพเจ้าจะไม่ยกเลิกเพิกถอนหรือปฏิเสธความยินยอมนี้ เพราะเหตุที่เป็นข้อมูล อิเล็กทรอนิกส์</p><p><br></p><p><br></p><p><strong>ความยินยอมในการเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ต</strong></p><p><br></p><p>ความยินยอมนี้จัดทำขึ้นด้วยความสมัครใจของข้าพเจ้าและส่งผ่านระบบอินเทอร์เน็ตให้แก่ บริษัทข้อมูลเครดิตแห่งชาติ จำกัด (บริษัท) เพื่อเป็นหลักฐานว่า ข้าพเจ้าตกลงยินยอมให้บริษัท ข้อมูลเครดิตแห่งชาติจำกัด (บริษัท) เปิดเผยหรือให้ข้อมูลของข้าพเจ้าแก่บริษัท เจเนอรัลคาร์ดเซอร์วิสเซส จำกัด ซึ่งเป็นสมาชิกหรือผู้ใช้บริการของบริษัทเพื่อประโยชน์ในการวิเคราะห์สินเชื่อ การออกบัตรเครดิต ตามคำขอสินเชื่อ/ขอออกบัตรเครดิตของข้าพเจ้าที่ให้ไว้กับบริษัทดังกล่าวขั้นต้น รวมทั้งเพื่อประโยชน์ในการทบทวนสินเชื่อ ต่ออายุสัญญาสินเชื่อ/บัตรเครดิต การบริหารและป้องกันความเสี่ยงตามข้อกำหนดของธนาคารแห่งประเทศไทย และให้ถือว่าความยินยอมเปิดเผยข้อมูลที่ทำขึ้นผ่านระบบอินเทอร์เน็ตนี้ เมื่อประมวลผลและจัดพิมพ์ขึ้นจากข้อมูลอิเล็กทรอนิกส์แล้ว ไม่ว่าในรูปแบบใดๆ เป็นหลักฐานในการให้ความยินยอมด้วยตนเองของข้าพเจ้าเช่นเดียวกัน อนึ่ง ก่อนให้ความยินยอม ข้าพเจ้าได้ทราบถึงวิธีการและเงื่อนไขของวิธีการให้ความยินยอมในการเปิดเผยหรือให้ข้อมูลผ่านระบบอินเทอร์เน็ต ซึ่งระบุไว้ด้านบนของความยินยอมนี้อย่างชัดเจนแล้ว</p><p><br></p><p><br></p><p><strong style=\\\"color: rgb(187, 187, 187);\\\">หมายเหตุ : </strong><span style=\\\"color: rgb(187, 187, 187);\\\">ข้อมูลที่บริษัท ข้อมูลเครดิตแห่งชาติ จำกัด เปิดเผยให้แก่สถาบันการเงินที่เป็นสมาชิกหรือผู้ใช้บริการ เป็นเพียงองค์ประกอบหนึ่งในการพิจารณาสินเชื่อของสถาบันการเงินแต่การเปิดเผยข้อมูลดังกล่าวเป็นสิทธิของเจ้าของข้อมูลที่จะให้ความยินยอมหรือไม่ก็ได้</span></p>\"\n\t\t\t\t\t},\n\t\t\t\t\t{\n\t\t\t\t\t\t\"langCode\": \"EN\",\n\t\t\t\t\t\t\"contentText\": \"<p><strong>Condition</strong></p><p><br></p><p>TEST</span></p>\",\n\t\t\t\t\t\t\"contentHtml\": \"<p><strong>Condition</strong></p><p><br></p><p>TEST</span></p>\"\n\t\t\t\t\t}\n\t\t\t\t]\n\t\t\t}\n        ],\n        // \"consentContentList\": [\n        //     {\n        //         \"contentHtml\": \"<p>ความยินยอมในการเปิดเผยข้อมูล</p>\",\n        //         \"contentText\": \"ความยินยอมในการเปิดเผยข้อมูล\",\n        //         \"langCode\": \"TH\"\n        //     },\n        //     {\n        //         \"contentHtml\": \"<p>Cross selling KS group</p>\",\n        //         \"contentText\": \"Cross selling KS Group\",\n        //         \"langCode\": \"EN\"\n        //     }\n        // ],\n        \"consentEntityList\": [\n            {\n                \"entityCode\": \"AYCAP\",\n                \"entityFullNameTh\": \"บริษัท อยุธยา แคปปิตอล เซอร์วิสเซส จำกัด\",\n                \"entityFullNameEn\": \"Ayudhya Capital Services Company Limited\"\n            }\n        ]\n    }\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-master/save",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-master",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SaveConsentMaster-Test",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"consentMaster\": {\n        \"consentId\": 60056,\n        \"consentTypeCode\": \"201\",\n        \"defaultLang\": \"TH\",\n        \"description\": \"NMC 101\",\n        \"consentVersion\": \"4.0.6\",\n        \"commuFlag\": \"N\",\n        \"inActiveFlag\": \"N\",\n        \"required\": \"N\",\n        \"consentOptType\": \"OPT_IN\",\n        \"effectiveDate\": \"27/03/2026\",\n        \"proceedBy\": \"PPTEST\",\n        \"system\": \"CARD\",\n        \"reconsentFlag\": \"Y\",\n        \"consentCompanyList\": [\n            {\n                \"companyCode\": \"KGIB\",\n                \"insurerCode\": \"KGIB\",\n                \"insurerNameTh\": \"ทดสอบ NMC 15/08\",\n                \"insurerNameEn\": \"Test NMC 15/08\",\n                \"businessTypeCode\": \"001\",\n                \"seq\": 1\n            }\n        ],\n        \"consentChannelGroupList\": [\n            {\n                \"channelCodeList\": null,\n                \"subjectEn\": \"Test1\",\n               \"subjectTh\": \"\\u0e04\\u0e27\\u0e32\\u0e21\\u0e22\\u0e34\\u0e19\\u0e22\\u0e2d\\u0e21\\u0e43\\u0e19\\u0e01\\u0e32\\u0e23\\u0e40\\u0e1b\\u0e34\\u0e14\\u0e40\\u0e1c\\u0e22\\u0e02\\u0e49\\u0e2d\\u0e21\\u0e39\\u0e25\\u0e42\\u0e14\\u0e22\\u0e27\\u0e34\\u0e18\\u0e35\\u0e01\\u0e32\\u0e23\\u0e1c\\u0e48\\u0e32\\u0e19\\u0e23\\u0e30\\u0e1a\\u0e1a\\u2028\\u0e2d\\u0e34\\u0e19\\u0e40\\u0e17\\u0e2d\\u0e23\\u0e4c\\u0e40\\u0e19\\u0e47\\u0e15\",\n                \"consentContentList\": [\n                    {\n                        \"langCode\": \"TH\",\n                        \"contentText\": \"เงื่อนไขการให้ความยินยอมเปิดเผยข้อมูลโดยวิธีการผ่าน ระบบอินเทอร์เน็ต\",\n                        \"contentHtml\": \"เงื่อนไขการให้ความยินยอมเปิดเผยข้อมูลโดยวิธีการผ่าน\\u2028ระบบอินเทอร์เน็ต\"\n                    ,\n                        \"revision\": 1\n                    },\n                    {\n                        \"langCode\": \"EN\",\n                        \"contentText\": \"<p><strong>Condition</strong></p><p><br></p><p>TEST</span></p>\",\n                        \"contentHtml\": \"<p><strong>Condition</strong></p><p><br></p><p>TEST</span></p>\",\n                        \"revision\": 1\n                    }\n                ]\n            }\n        ],\n        \"consentEntityList\": [\n            {\n                \"entityCode\": \"AYCAP\",\n                \"entityFullNameTh\": \"บริษัท อยุธยา แคปปิตอล เซอร์วิสเซส จำกัด\",\n                \"entityFullNameEn\": \"Ayudhya Capital Services Company Limited\"\n            }\n        ]\n    }\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-master/save",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-master",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PublishConsentMaster",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"consentMaster\": {\n        \"consentId\": 723,\n        \"consentTypeCode\": \"09\",\n        \"defaultLang\": \"TH\",\n        \"description\": \"Cross selling AYCAP KCC create 6 Jan 2021 eff 6 Jan 2021\",\n        \"consentVersion\": \"0152AAJ\",\n        \"commuFlag\": \"N\",\n        \"inActiveFlag\": \"N\",\n        \"required\": \"N\",\n        \"consentOptType\": \"OPT_IN\",\n        \"effectiveDate\": \"09/11/2021\",\n        \"proceedBy\": \"SIT02\",\n        \"consentCompanyList\": [\n            {\n                \"companyCode\": \"KGIB\",\n                \"insurerCode\": \"KGIB\",\n                \"insurerNameTh\": \"ความยินยอมในการเปิดเผยข้อมูล KGIB\",\n                \"insurerNameEn\": \"Cross selling KGIB\"\n            },\n            {\n                \"companyCode\": \"TGIB\",\n                \"insurerCode\": \"TGIB\",\n                \"insurerNameTh\": \"ความยินยอมในการเปิดเผยข้อมูล TGIB\",\n                \"insurerNameEn\": \"Cross selling TGIB\"\n            }\n        ],\n        \"consentContentList\": [\n            {\n                \"contentHtml\": \"<p>ความยินยอมในการเปิดเผยข้อมูล</p>\",\n                \"contentText\": \"ความยินยอมในการเปิดเผยข้อมูล\",\n                \"langCode\": \"TH\"\n            },\n            {\n                \"contentHtml\": \"<p>Cross selling</p>\",\n                \"contentText\": \"Cross selling\",\n                \"langCode\": \"EN\"\n            }\n        ],\n        \"consentEntityList\": [\n            {\n                \"entityCode\": \"AYCAP\"\n            },\n            {\n                \"entityCode\": \"GCS\"\n            },\n            {\n                \"entityCode\": \"KCC\"\n            },\n            {\n                \"entityCode\": \"TCS\"\n            }\n        ]\n    }\n}\n"
+        },
+        "url": {
+          "raw": "{{url}}/api/consent-master/publish",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "consent-master",
+            "publish"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SaveConsentProfileCard",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"consentProfile\": {\n        \"accountNo\":\"PP013\",\n        \"customerKey\": \"PP013\",\n         \"accountReference\" : \"\",\n        \"proceedBy\": \"PP001\",\n        \"entityCode\":\"AYCAP\",\n        \"consentTypeCodeReference\":[],\n        \"consentActionList\": [\n            {\n                \"consentId\":38,\n                \"channelCode\": \"MERLIN\",\n                \"action\": \"Y\",\n                \"consentReceiptId\": \"RECONSENT01\",\n                \"consentDateTime\": \"2025-08-10 14:00:00\"\n            }\n        ]\n    }\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/save",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SaveConsentDataProvider (One time)",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            },
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"customerKey\": \"PP013\",\n    \"accountNo\": \"PP013\",\n    \"entityCode\": \"AYCAP\",\n    \"proceedBy\": \"PP001\",\n    \"dataConsumer\": \"kbank\",\n    \"action\": \"Y\",\n    \"channelCode\": \"MERLIN\",\n    \"objective\": \"เพื่อพิจารณาอนุมัติสินเชื่อ\",\n    \"serviceList\": [\n        {\n            \"consentTypeCode\": \"401\",\n            \"serviceVersion\": \"v1\",\n            \"permission\": \"outstanding_balances\"\n        },\n        {\n            \"consentTypeCode\": \"402\",\n            \"serviceVersion\": \"v1\",\n            \"permission\": \"transactions_detail\"\n        }\n    ],\n    \"dataSet\": \"creditcard\",\n    \"consentDateTime\": \"2026-11-19 13:00:00\",\n    \"dataProvider\": \"AYCAP\",\n    \"idp\": \"Kbank\",\n    \"transactionId\": \"TXN-PP013-0001\",\n    \"consentType\": \"O\",\n    \"outsourceService\": \"BAY\",\n    \"token\": \"QWERTY555\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile-your-data/save",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile-your-data",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SaveConsentDataProvider (Recurring)",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            },
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"customerKey\": \"PP014\",\n    \"accountNo\": \"PP014\",\n    \"entityCode\": \"AYCAP\",\n    \"proceedBy\": \"PP001\",\n    \"dataConsumer\": \"kbank\",\n    \"action\": \"Y\",\n    \"channelCode\": \"MERLIN\",\n    \"objective\": \"เพื่อพิจารณาอนุมัติสินเชื่อ\",\n    \"serviceList\": [\n        {\n            \"consentTypeCode\": \"401\",\n            \"serviceVersion\": \"v1\",\n            \"permission\": \"outstanding_balances\"\n        },\n        {\n            \"consentTypeCode\": \"402\",\n            \"serviceVersion\": \"v1\",\n            \"permission\": \"transactions_detail\"\n        }\n    ],\n    \"dataSet\": \"creditcard\",\n    \"consentDateTime\": \"2026-11-19 13:00:00\",\n    \"dataProvider\": \"AYCAP\",\n    \"idp\": \"Kbank\",\n    \"transactionId\": \"TXN-PP013-0001\",\n    \"consentType\": \"R\",\n    \"outsourceService\": \"BAY\",\n    \"token\": \"QWERTY666\",\n    \"consentPeriodStartDate\": \"2026-11-20 00:00:00\",\n    \"consentPeriodEndDate\": \"2026-11-30 23:59:59\",\n    \"dataPeriod\": \"12\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile-your-data/save",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile-your-data",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SaveConsentProfileIns",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"consentProfile\": {\n        \"accountNo\": \"C03_23012023\",\n        \"customerKey\": \"C03_23012023\",\n        \"profileTypeCode\": \"INSURANCE_INSURED\",\n        \"accountReference\" : \"\",\n        \"proceedBy\": \"Toey\",\n        \"entityCode\":\"AYCAP\",\n        \"consentTypeCodeReference\":[],\n        \"consentActionList\": [\n            {\n                \"consentId\": 22,\n                \"channelCode\": \"MERLIN\",\n                \"action\": \"P\"\n            }\n        ]\n    }\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/save",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SaveConsentProfileInsKgib",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"consentProfile\": {\n        \"accountNo\": \"KBBBAPI001\",\n        \"customerKey\": \"KBBBAPI001\",\n        \"profileTypeCode\": \"INSURANCE_INSURED\",\n        \"accountReference\" : \"\",\n        \"proceedBy\": \"Toey\",\n        \"entityCode\":\"KGIB\",\n        \"consentTypeCodeReference\":[],\n        \"consentActionList\": [\n            {\n                \"consentId\": 18,\n                \"channelCode\": \"MERLIN\",\n                \"action\": \"Y\"\n            }\n        ]\n    }\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/save",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SaveConsentProfileWithAccRef",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "type": "text",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"consentProfile\": {\n        \"accountNo\": \"A03_23012053\",\n        \"customerKey\": \"C03_23012022\",\n         \"accountReference\" : \"A03_23012045\",\n        \"proceedBy\": \"Toey\",\n        \"entityCode\":\"AYCAP\",\n        \"consentActionList\": null,\n        \"profileTypeCode\": \"INSURANCE_INSURED\"\n    }\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/save",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "WithdrawConsent",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerKey\": \"A03_23012071\",\n  \"accountNo\" : \"A03_23012071\" ,\n  \"consentTypeCode\" : [\"09\"],\n  \"proceedBy\" : \"emp000X\",\n  \"channelCode\" : \"MERLIN\",\n  \"profileId\" : null,\n  \"consentVersion\": \"2.0.1\",\n  \"consentDateTime\": \"2024-12-06 16:47:00\" // Format: yyyy-MM-dd HH:mm:ss\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/withdraw",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "withdraw"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "WithdrawConsent_Ins",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerKey\": \"C03_23012023\",\n  \"accountNo\" : \"C03_23012023\" ,\n  \"profileTypeCode\": \"INSURANCE_INSURED\",\n  \"consentTypeCode\" : [\"09\"],\n  \"proceedBy\" : \"emp000X\",\n  \"channelCode\" : \"MERLIN\",\n  \"profileId\" : null,\n  \"consentVersion\": \"2.0.1\"\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/withdraw",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "withdraw"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "WithdrawConsentKgib",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerKey\": \"KBBBAPI001\",\n  \"accountNo\" : \"KBBBAPI001\" ,\n  \"profileTypeCode\": \"INSURANCE_INSURED\",\n  \"entityCode\": \"KGIB\",\n  \"consentTypeCode\" : [\"02\"],\n  \"proceedBy\" : \"emp000X\",\n  \"channelCode\" : \"MERLIN\",\n  \"profileId\" : null,\n  \"consentVersion\": \"002\"\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/withdraw",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "withdraw"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "RevokeConsent ( In Progress )",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "type": "text",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerKey\": \"CUST001\",\n  \"accountNo\" : \"ACC01\",\n  \"consentTypeCode\" : [\"01\",\"02\"],\n  \"proceedBy\" : \"emp0001\" ,\n  \"channelCode\" : \"Merlin-Service\"\n}\n\n"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/revoke",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "revoke"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetConsentWaiting",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "accessToken",
+              "value": "{{access_token}}",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "type": "text",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerKey\": \"CUST0031677777\",\n  \"accountNo\" : \"AC010167777\" ,\n  \"consentTypeCode\" : [\"08\"]\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/consent-profile/waiting",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "consent-profile",
+            "waiting"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Re-consent",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"idNumber\": \"5000000000017\",\r\n    \"idType\": \"CI\"\r\n}"
+        },
+        "url": {
+          "raw": "{{url}}/consent-service/v1/re-consent/query",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "consent-service",
+            "v1",
+            "re-consent",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "oauth2",
+    "oauth2": [
+      {
+        "key": "accessToken",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOlsiY29uc2VudC1yZXNvdXJjZSJdLCJzY29wZSI6WyJyZWFkIiwid3JpdGUiLCJ0cnVzdCJdLCJleHAiOjE2MDI4NDU0MzksImF1dGhvcml0aWVzIjpbIlJPTEVfRVhURVJOQUwiXSwianRpIjoiYmRlMDY2MmUtOWFjYy00YjUwLWJhMWItMjA2MjI1N2I5YmY5IiwiY2xpZW50X2lkIjoic3B3Zy1wZHBhIn0.FH_ZKyZiqH6QO_GxEcTyuKfSxoUO15O0Txw7TPIyVpk",
+        "type": "string"
+      },
+      {
+        "key": "tokenType",
+        "value": "bearer",
+        "type": "string"
+      },
+      {
+        "key": "addTokenTo",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
