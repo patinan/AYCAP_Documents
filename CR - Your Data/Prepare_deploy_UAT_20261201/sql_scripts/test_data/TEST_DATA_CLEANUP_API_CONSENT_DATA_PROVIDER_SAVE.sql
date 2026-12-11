@@ -1,0 +1,35 @@
+-- =============================================
+-- Script: TEST_DATA_CLEANUP_API_CONSENT_DATA_PROVIDER_SAVE.sql
+-- Description: LOCAL TEST DATA ONLY - do not run on SIT / UAT / PROD.
+--              Remove the test data of TEST_DATA_API_CONSENT_DATA_PROVIDER_SAVE.sql (CR-YourData):
+--                - consent masters with CREATED_BY = 'E2EDPTEST' (entities, channel groups, contents)
+--                  and every Your Data action / history / log that points at them
+--              The E2E_DP_ profiles the suite leaves behind are removed by the cleanup SQL that the suite
+--              prints in afterAll, not by this script.
+-- Author: Patinan Piriyanont
+-- Date: 2026-11-10
+-- =============================================
+
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+BEGIN TRAN;
+
+DECLARE @TestMaster TABLE (CONSENT_ID BIGINT PRIMARY KEY);
+
+INSERT INTO @TestMaster (CONSENT_ID)
+SELECT CONSENT_ID FROM CONSENT_MASTER WHERE CREATED_BY = N'E2EDPTEST';
+
+DELETE FROM LOG_DATA_PROVIDER
+WHERE ACTION_DATA_PROVIDER_HISTORY_ID IN (
+	SELECT ACTION_DATA_PROVIDER_HISTORY_ID FROM CONSENT_ACTION_DATA_PROVIDER_HISTORY
+	WHERE CONSENT_ID IN (SELECT CONSENT_ID FROM @TestMaster));
+
+DELETE FROM CONSENT_ACTION_DATA_PROVIDER_HISTORY WHERE CONSENT_ID IN (SELECT CONSENT_ID FROM @TestMaster);
+DELETE FROM CONSENT_ACTION_DATA_PROVIDER WHERE CONSENT_ID IN (SELECT CONSENT_ID FROM @TestMaster);
+
+DELETE FROM CONSENT_CONTENT WHERE CONSENT_ID IN (SELECT CONSENT_ID FROM @TestMaster);
+DELETE FROM CONSENT_MASTER_CHANNEL_GROUP WHERE CONSENT_ID IN (SELECT CONSENT_ID FROM @TestMaster);
+DELETE FROM CONSENT_ENTITY WHERE CONSENT_ID IN (SELECT CONSENT_ID FROM @TestMaster);
+DELETE FROM CONSENT_MASTER WHERE CONSENT_ID IN (SELECT CONSENT_ID FROM @TestMaster);
+
+COMMIT TRAN;

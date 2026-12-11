@@ -1,0 +1,1043 @@
+{
+    "data": {
+        "consentMasterList": [
+            {
+                "consentId": 56,
+                "consentTypeCode": "101",
+                "defaultLang": "TH",
+                "description": "NMC 101",
+                "consentVersion": "3.0.3",
+                "majorRevision": 3,
+                "revision": 2,
+                "commuFlag": "N",
+                "consentStatus": "N",
+                "required": "N",
+                "consentOptType": "OPT_IN",
+                "consentOwnerId": null,
+                "effectiveDate": "15/12/2025",
+                "latestVersion": "N",
+                "createdDate": "08/12/2025 13:07:04",
+                "createdBy": "PPTEST",
+                "updatedDate": "08/12/2025 13:12:15",
+                "updatedBy": "PPTEST",
+                "operatedDate": "08/12/2025 13:12:15",
+                "operatedBy": "PPTEST",
+                "businessTypeList": [
+                    {
+                        "businessTypeCode": "001",
+                        "businessTypeNameEn": "Business_Type_001",
+                        "businessTypeNameTh": "บริษัท 001",
+                        "seq": 2,
+                        "consentCompanyList": [
+                            {
+                                "consentCompanyId": 194,
+                                "consentId": 56,
+                                "companyCode": "KGIB",
+                                "insurerCode": "KGIB",
+                                "insurerNameTh": "ทดสอบ NMC 15/08",
+                                "insurerNameEn": "Test NMC 15/08",
+                                "seq": 1,
+                                "createdDate": "08/12/2025 13:13:57",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "08/12/2025 13:13:57",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "08/12/2025 00:00:00",
+                                "operatedBy": "PPTEST"
+                            }
+                        ]
+                    }
+                ],
+                "consentEntityList": [
+                    {
+                        "consentId": 56,
+                        "entityCode": "AYCAP",
+                        "createdDate": "08/12/2025 13:13:57",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025 13:13:57",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    }
+                ],
+                "consentContentList": [
+                    {
+                        "consentContentId": 161,
+                        "consentId": 56,
+                        "langCode": "TH",
+                        "contentText": "เงื่อนไขการให้ความยินยอมเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ตเจ้าพนักงานทราบดีว่า การให้ความยินยอมผ่านระบบอินเทอร์เน็ตดังกล่าวมีลักษณะเป็น “ข้อมูลอิเล็กทรอนิกส์” และเป็นข้อความที่ได้สร้าง ส่ง รับ เก็บรักษา หรือประมวลผลด้วยวิธีทางอิเล็กทรอนิกส์ซึ่งจะมีผลเป็นการให้ความยินยอมในการเปิดเผยหรือใช้ข้อมูลของข้าพเจ้า ตามกฎหมายว่าด้วยการประกอบธุรกิจข้อมูลเครดิต และข้าพเจ้าจะไม่ยกเลิกเพิกถอนหรือปฏิเสธความยินยอมนี้ เพราะเหตุที่เป็นข้อมูล อิเล็กทรอนิกส์ความยินยอมในการเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ตความยินยอมนี้จัดทำขึ้นด้วยความสมัครใจของข้าพเจ้าและส่งผ่านระบบอินเทอร์เน็ตให้แก่ บริษัทข้อมูลเครดิตแห่งชาติ จำกัด (บริษัท) เพื่อเป็นหลักฐานว่า ข้าพเจ้าตกลงยินยอมให้บริษัท ข้อมูลเครดิตแห่งชาติจำกัด (บริษัท) เปิดเผยหรือให้ข้อมูลของข้าพเจ้าแก่บริษัท เจเนอรัลคาร์ดเซอร์วิสเซส จำกัด ซึ่งเป็นสมาชิกหรือผู้ใช้บริการของบริษัทเพื่อประโยชน์ในการวิเคราะห์สินเชื่อ การออกบัตรเครดิต ตามคำขอสินเชื่อ/ขอออกบัตรเครดิตของข้าพเจ้าที่ให้ไว้กับบริษัทดังกล่าวขั้นต้น รวมทั้งเพื่อประโยชน์ในการทบทวนสินเชื่อ ต่ออายุสัญญาสินเชื่อ/บัตรเครดิต การบริหารและป้องกันความเสี่ยงตามข้อกำหนดของธนาคารแห่งประเทศไทย และให้ถือว่าความยินยอมเปิดเผยข้อมูลที่ทำขึ้นผ่านระบบอินเทอร์เน็ตนี้ เมื่อประมวลผลและจัดพิมพ์ขึ้นจากข้อมูลอิเล็กทรอนิกส์แล้ว ไม่ว่าในรูปแบบใดๆ เป็นหลักฐานในการให้ความยินยอมด้วยตนเองของข้าพเจ้าเช่นเดียวกัน อนึ่ง ก่อนให้ความยินยอม ข้าพเจ้าได้ทราบถึงวิธีการและเงื่อนไขของวิธีการให้ความยินยอมในการเปิดเผยหรือให้ข้อมูลผ่านระบบอินเทอร์เน็ต ซึ่งระบุไว้ด้านบนของความยินยอมนี้อย่างชัดเจนแล้วหมายเหตุ : ข้อมูลที่บริษัท ข้อมูลเครดิตแห่งชาติ จำกัด เปิดเผยให้แก่สถาบันการเงินที่เป็นสมาชิกหรือผู้ใช้บริการ เป็นเพียงองค์ประกอบหนึ่งในการพิจารณาสินเชื่อของสถาบันการเงินแต่การเปิดเผยข้อมูลดังกล่าวเป็นสิทธิของเจ้าของข้อมูลที่จะให้ความยินยอมหรือไม่ก็ได้",
+                        "contentHtml": "<p><strong>เงื่อนไขการให้ความยินยอมเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ต</strong></p><p><br /></p><p>เจ้าพนักงานทราบดีว่า การให้ความยินยอมผ่านระบบอินเทอร์เน็ตดังกล่าวมีลักษณะเป็น “ข้อมูลอิเล็กทรอนิกส์” และเป็นข้อความที่ได้สร้าง ส่ง รับ เก็บรักษา หรือประมวลผลด้วยวิธีทางอิเล็กทรอนิกส์ซึ่งจะมีผลเป็นการให้ความยินยอมในการเปิดเผยหรือใช้ข้อมูลของข้าพเจ้า ตามกฎหมายว่าด้วยการประกอบธุรกิจข้อมูลเครดิต และข้าพเจ้าจะไม่ยกเลิกเพิกถอนหรือปฏิเสธความยินยอมนี้ เพราะเหตุที่เป็นข้อมูล อิเล็กทรอนิกส์</p><p><br /></p><p><br /></p><p><strong>ความยินยอมในการเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ต</strong></p><p><br /></p><p>ความยินยอมนี้จัดทำขึ้นด้วยความสมัครใจของข้าพเจ้าและส่งผ่านระบบอินเทอร์เน็ตให้แก่ บริษัทข้อมูลเครดิตแห่งชาติ จำกัด (บริษัท) เพื่อเป็นหลักฐานว่า ข้าพเจ้าตกลงยินยอมให้บริษัท ข้อมูลเครดิตแห่งชาติจำกัด (บริษัท) เปิดเผยหรือให้ข้อมูลของข้าพเจ้าแก่บริษัท เจเนอรัลคาร์ดเซอร์วิสเซส จำกัด ซึ่งเป็นสมาชิกหรือผู้ใช้บริการของบริษัทเพื่อประโยชน์ในการวิเคราะห์สินเชื่อ การออกบัตรเครดิต ตามคำขอสินเชื่อ/ขอออกบัตรเครดิตของข้าพเจ้าที่ให้ไว้กับบริษัทดังกล่าวขั้นต้น รวมทั้งเพื่อประโยชน์ในการทบทวนสินเชื่อ ต่ออายุสัญญาสินเชื่อ/บัตรเครดิต การบริหารและป้องกันความเสี่ยงตามข้อกำหนดของธนาคารแห่งประเทศไทย และให้ถือว่าความยินยอมเปิดเผยข้อมูลที่ทำขึ้นผ่านระบบอินเทอร์เน็ตนี้ เมื่อประมวลผลและจัดพิมพ์ขึ้นจากข้อมูลอิเล็กทรอนิกส์แล้ว ไม่ว่าในรูปแบบใดๆ เป็นหลักฐานในการให้ความยินยอมด้วยตนเองของข้าพเจ้าเช่นเดียวกัน อนึ่ง ก่อนให้ความยินยอม ข้าพเจ้าได้ทราบถึงวิธีการและเงื่อนไขของวิธีการให้ความยินยอมในการเปิดเผยหรือให้ข้อมูลผ่านระบบอินเทอร์เน็ต ซึ่งระบุไว้ด้านบนของความยินยอมนี้อย่างชัดเจนแล้ว</p><p><br /></p><p><br /></p><p><strong>หมายเหตุ : </strong>ข้อมูลที่บริษัท ข้อมูลเครดิตแห่งชาติ จำกัด เปิดเผยให้แก่สถาบันการเงินที่เป็นสมาชิกหรือผู้ใช้บริการ เป็นเพียงองค์ประกอบหนึ่งในการพิจารณาสินเชื่อของสถาบันการเงินแต่การเปิดเผยข้อมูลดังกล่าวเป็นสิทธิของเจ้าของข้อมูลที่จะให้ความยินยอมหรือไม่ก็ได้</p>",
+                        "consentVersion": "3.0.3",
+                        "revision": 2,
+                        "createdDate": "08/12/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "08/12/2025",
+                        "operatedBy": "PPTEST"
+                    },
+                    {
+                        "consentContentId": 162,
+                        "consentId": 56,
+                        "langCode": "EN",
+                        "contentText": "ConditionTEST",
+                        "contentHtml": "<p><strong>Condition</strong></p><p><br /></p><p>TEST</p>",
+                        "consentVersion": "3.0.3",
+                        "revision": 2,
+                        "createdDate": "08/12/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "08/12/2025",
+                        "operatedBy": "PPTEST"
+                    }
+                ],
+                "consentChannelGroupList": [
+                    {
+                        "channelGroupId": 57,
+                        "consentId": 56,
+                        "channelCodeList": "CM-Batch,SMS",
+                        "subjectEn": "Consent for Information Disclosure via Internet System Method",
+                        "subjectTh": "ความยินยอมในการเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเตอร์เน็ต",
+                        "createdDate": "08/12/2025 13:13:11",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025 13:13:11",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": null,
+                        "operatedBy": null,
+                        "consentContentList": [
+                            {
+                                "consentContentId": 161,
+                                "consentId": 56,
+                                "langCode": "TH",
+                                "contentText": "เงื่อนไขการให้ความยินยอมเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ตเจ้าพนักงานทราบดีว่า การให้ความยินยอมผ่านระบบอินเทอร์เน็ตดังกล่าวมีลักษณะเป็น “ข้อมูลอิเล็กทรอนิกส์” และเป็นข้อความที่ได้สร้าง ส่ง รับ เก็บรักษา หรือประมวลผลด้วยวิธีทางอิเล็กทรอนิกส์ซึ่งจะมีผลเป็นการให้ความยินยอมในการเปิดเผยหรือใช้ข้อมูลของข้าพเจ้า ตามกฎหมายว่าด้วยการประกอบธุรกิจข้อมูลเครดิต และข้าพเจ้าจะไม่ยกเลิกเพิกถอนหรือปฏิเสธความยินยอมนี้ เพราะเหตุที่เป็นข้อมูล อิเล็กทรอนิกส์ความยินยอมในการเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ตความยินยอมนี้จัดทำขึ้นด้วยความสมัครใจของข้าพเจ้าและส่งผ่านระบบอินเทอร์เน็ตให้แก่ บริษัทข้อมูลเครดิตแห่งชาติ จำกัด (บริษัท) เพื่อเป็นหลักฐานว่า ข้าพเจ้าตกลงยินยอมให้บริษัท ข้อมูลเครดิตแห่งชาติจำกัด (บริษัท) เปิดเผยหรือให้ข้อมูลของข้าพเจ้าแก่บริษัท เจเนอรัลคาร์ดเซอร์วิสเซส จำกัด ซึ่งเป็นสมาชิกหรือผู้ใช้บริการของบริษัทเพื่อประโยชน์ในการวิเคราะห์สินเชื่อ การออกบัตรเครดิต ตามคำขอสินเชื่อ/ขอออกบัตรเครดิตของข้าพเจ้าที่ให้ไว้กับบริษัทดังกล่าวขั้นต้น รวมทั้งเพื่อประโยชน์ในการทบทวนสินเชื่อ ต่ออายุสัญญาสินเชื่อ/บัตรเครดิต การบริหารและป้องกันความเสี่ยงตามข้อกำหนดของธนาคารแห่งประเทศไทย และให้ถือว่าความยินยอมเปิดเผยข้อมูลที่ทำขึ้นผ่านระบบอินเทอร์เน็ตนี้ เมื่อประมวลผลและจัดพิมพ์ขึ้นจากข้อมูลอิเล็กทรอนิกส์แล้ว ไม่ว่าในรูปแบบใดๆ เป็นหลักฐานในการให้ความยินยอมด้วยตนเองของข้าพเจ้าเช่นเดียวกัน อนึ่ง ก่อนให้ความยินยอม ข้าพเจ้าได้ทราบถึงวิธีการและเงื่อนไขของวิธีการให้ความยินยอมในการเปิดเผยหรือให้ข้อมูลผ่านระบบอินเทอร์เน็ต ซึ่งระบุไว้ด้านบนของความยินยอมนี้อย่างชัดเจนแล้วหมายเหตุ : ข้อมูลที่บริษัท ข้อมูลเครดิตแห่งชาติ จำกัด เปิดเผยให้แก่สถาบันการเงินที่เป็นสมาชิกหรือผู้ใช้บริการ เป็นเพียงองค์ประกอบหนึ่งในการพิจารณาสินเชื่อของสถาบันการเงินแต่การเปิดเผยข้อมูลดังกล่าวเป็นสิทธิของเจ้าของข้อมูลที่จะให้ความยินยอมหรือไม่ก็ได้",
+                                "contentHtml": "<p><strong>เงื่อนไขการให้ความยินยอมเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ต</strong></p><p><br /></p><p>เจ้าพนักงานทราบดีว่า การให้ความยินยอมผ่านระบบอินเทอร์เน็ตดังกล่าวมีลักษณะเป็น “ข้อมูลอิเล็กทรอนิกส์” และเป็นข้อความที่ได้สร้าง ส่ง รับ เก็บรักษา หรือประมวลผลด้วยวิธีทางอิเล็กทรอนิกส์ซึ่งจะมีผลเป็นการให้ความยินยอมในการเปิดเผยหรือใช้ข้อมูลของข้าพเจ้า ตามกฎหมายว่าด้วยการประกอบธุรกิจข้อมูลเครดิต และข้าพเจ้าจะไม่ยกเลิกเพิกถอนหรือปฏิเสธความยินยอมนี้ เพราะเหตุที่เป็นข้อมูล อิเล็กทรอนิกส์</p><p><br /></p><p><br /></p><p><strong>ความยินยอมในการเปิดเผยข้อมูลโดยวิธีการผ่านระบบอินเทอร์เน็ต</strong></p><p><br /></p><p>ความยินยอมนี้จัดทำขึ้นด้วยความสมัครใจของข้าพเจ้าและส่งผ่านระบบอินเทอร์เน็ตให้แก่ บริษัทข้อมูลเครดิตแห่งชาติ จำกัด (บริษัท) เพื่อเป็นหลักฐานว่า ข้าพเจ้าตกลงยินยอมให้บริษัท ข้อมูลเครดิตแห่งชาติจำกัด (บริษัท) เปิดเผยหรือให้ข้อมูลของข้าพเจ้าแก่บริษัท เจเนอรัลคาร์ดเซอร์วิสเซส จำกัด ซึ่งเป็นสมาชิกหรือผู้ใช้บริการของบริษัทเพื่อประโยชน์ในการวิเคราะห์สินเชื่อ การออกบัตรเครดิต ตามคำขอสินเชื่อ/ขอออกบัตรเครดิตของข้าพเจ้าที่ให้ไว้กับบริษัทดังกล่าวขั้นต้น รวมทั้งเพื่อประโยชน์ในการทบทวนสินเชื่อ ต่ออายุสัญญาสินเชื่อ/บัตรเครดิต การบริหารและป้องกันความเสี่ยงตามข้อกำหนดของธนาคารแห่งประเทศไทย และให้ถือว่าความยินยอมเปิดเผยข้อมูลที่ทำขึ้นผ่านระบบอินเทอร์เน็ตนี้ เมื่อประมวลผลและจัดพิมพ์ขึ้นจากข้อมูลอิเล็กทรอนิกส์แล้ว ไม่ว่าในรูปแบบใดๆ เป็นหลักฐานในการให้ความยินยอมด้วยตนเองของข้าพเจ้าเช่นเดียวกัน อนึ่ง ก่อนให้ความยินยอม ข้าพเจ้าได้ทราบถึงวิธีการและเงื่อนไขของวิธีการให้ความยินยอมในการเปิดเผยหรือให้ข้อมูลผ่านระบบอินเทอร์เน็ต ซึ่งระบุไว้ด้านบนของความยินยอมนี้อย่างชัดเจนแล้ว</p><p><br /></p><p><br /></p><p><strong>หมายเหตุ : </strong>ข้อมูลที่บริษัท ข้อมูลเครดิตแห่งชาติ จำกัด เปิดเผยให้แก่สถาบันการเงินที่เป็นสมาชิกหรือผู้ใช้บริการ เป็นเพียงองค์ประกอบหนึ่งในการพิจารณาสินเชื่อของสถาบันการเงินแต่การเปิดเผยข้อมูลดังกล่าวเป็นสิทธิของเจ้าของข้อมูลที่จะให้ความยินยอมหรือไม่ก็ได้</p>",
+                                "consentVersion": "3.0.3",
+                                "revision": 2,
+                                "createdDate": "08/12/2025 13:13:57",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "08/12/2025 13:13:57",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "08/12/2025 13:13:57",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 57
+                            },
+                            {
+                                "consentContentId": 162,
+                                "consentId": 56,
+                                "langCode": "EN",
+                                "contentText": "ConditionTEST",
+                                "contentHtml": "<p><strong>Condition</strong></p><p><br /></p><p>TEST</p>",
+                                "consentVersion": "3.0.3",
+                                "revision": 2,
+                                "createdDate": "08/12/2025 13:13:57",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "08/12/2025 13:13:57",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "08/12/2025 13:13:57",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 57
+                            }
+                        ]
+                    }
+                ],
+                "insuranceProductCode": null,
+                "profileTypeCode": null
+            },
+            {
+                "consentId": 55,
+                "consentTypeCode": "101",
+                "defaultLang": "TH",
+                "description": "NMC 101",
+                "consentVersion": "3.0.2",
+                "majorRevision": 2,
+                "revision": 1,
+                "commuFlag": "N",
+                "consentStatus": "N",
+                "required": "N",
+                "consentOptType": "OPT_IN",
+                "consentOwnerId": null,
+                "effectiveDate": "15/12/2025",
+                "latestVersion": "N",
+                "createdDate": "08/12/2025 11:59:38",
+                "createdBy": "PPTEST",
+                "updatedDate": "08/12/2025 11:59:38",
+                "updatedBy": "PPTEST",
+                "operatedDate": "08/12/2025 11:59:38",
+                "operatedBy": "PPTEST",
+                "businessTypeList": [
+                    {
+                        "businessTypeCode": "001",
+                        "businessTypeNameEn": "Business_Type_001",
+                        "businessTypeNameTh": "บริษัท 001",
+                        "seq": 2,
+                        "consentCompanyList": [
+                            {
+                                "consentCompanyId": 192,
+                                "consentId": 55,
+                                "companyCode": "KGIB",
+                                "insurerCode": "KGIB",
+                                "insurerNameTh": "ทดสอบ NMC 15/08",
+                                "insurerNameEn": "Test NMC 15/08",
+                                "seq": 1,
+                                "createdDate": "08/12/2025 11:59:38",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "08/12/2025 11:59:38",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "08/12/2025 00:00:00",
+                                "operatedBy": "PPTEST"
+                            }
+                        ]
+                    }
+                ],
+                "consentEntityList": [
+                    {
+                        "consentId": 55,
+                        "entityCode": "AYCAP",
+                        "createdDate": "08/12/2025 11:59:38",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025 11:59:38",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    }
+                ],
+                "consentContentList": [
+                    {
+                        "consentContentId": 157,
+                        "consentId": 55,
+                        "langCode": "TH",
+                        "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                        "contentHtml": "<p>ความยินยอมในการเปิดเผยข้อมูล</p>",
+                        "consentVersion": "3.0.2",
+                        "revision": 1,
+                        "createdDate": "08/12/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "08/12/2025",
+                        "operatedBy": "PPTEST"
+                    },
+                    {
+                        "consentContentId": 158,
+                        "consentId": 55,
+                        "langCode": "EN",
+                        "contentText": "Cross selling KS Group",
+                        "contentHtml": "<p>Cross selling KS group</p>",
+                        "consentVersion": "3.0.2",
+                        "revision": 1,
+                        "createdDate": "08/12/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "08/12/2025",
+                        "operatedBy": "PPTEST"
+                    }
+                ],
+                "consentChannelGroupList": [
+                    {
+                        "channelGroupId": 55,
+                        "consentId": 55,
+                        "channelCodeList": "All",
+                        "subjectEn": null,
+                        "subjectTh": null,
+                        "createdDate": "08/12/2025 12:00:22",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025 12:00:22",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": null,
+                        "operatedBy": null,
+                        "consentContentList": [
+                            {
+                                "consentContentId": 157,
+                                "consentId": 55,
+                                "langCode": "TH",
+                                "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                                "contentHtml": "<p>ความยินยอมในการเปิดเผยข้อมูล</p>",
+                                "consentVersion": "3.0.2",
+                                "revision": 1,
+                                "createdDate": "08/12/2025 12:01:15",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "08/12/2025 12:01:15",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "08/12/2025 12:01:15",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 55
+                            },
+                            {
+                                "consentContentId": 158,
+                                "consentId": 55,
+                                "langCode": "EN",
+                                "contentText": "Cross selling KS Group",
+                                "contentHtml": "<p>Cross selling KS group</p>",
+                                "consentVersion": "3.0.2",
+                                "revision": 1,
+                                "createdDate": "08/12/2025 12:01:15",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "08/12/2025 12:01:15",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "08/12/2025 12:01:15",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 55
+                            }
+                        ]
+                    }
+                ],
+                "insuranceProductCode": null,
+                "profileTypeCode": null
+            },
+            {
+                "consentId": 54,
+                "consentTypeCode": "101",
+                "defaultLang": "TH",
+                "description": "NMC 101",
+                "consentVersion": "3.0.1",
+                "majorRevision": 1,
+                "revision": 1,
+                "commuFlag": "N",
+                "consentStatus": "N",
+                "required": "N",
+                "consentOptType": "OPT_IN",
+                "consentOwnerId": null,
+                "effectiveDate": "15/12/2025",
+                "latestVersion": "N",
+                "createdDate": "08/12/2025 11:55:29",
+                "createdBy": "PPTEST",
+                "updatedDate": "08/12/2025 11:55:29",
+                "updatedBy": "PPTEST",
+                "operatedDate": "08/12/2025 11:55:29",
+                "operatedBy": "PPTEST",
+                "businessTypeList": [
+                    {
+                        "businessTypeCode": "001",
+                        "businessTypeNameEn": "Business_Type_001",
+                        "businessTypeNameTh": "บริษัท 001",
+                        "seq": 2,
+                        "consentCompanyList": [
+                            {
+                                "consentCompanyId": 191,
+                                "consentId": 54,
+                                "companyCode": "KGIB",
+                                "insurerCode": "KGIB",
+                                "insurerNameTh": "ทดสอบ NMC 15/08",
+                                "insurerNameEn": "Test NMC 15/08",
+                                "seq": 1,
+                                "createdDate": "08/12/2025 11:55:30",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "08/12/2025 11:55:30",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "08/12/2025 00:00:00",
+                                "operatedBy": "PPTEST"
+                            }
+                        ]
+                    }
+                ],
+                "consentEntityList": [
+                    {
+                        "consentId": 54,
+                        "entityCode": "AYCAP",
+                        "createdDate": "08/12/2025 11:55:30",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025 11:55:30",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    }
+                ],
+                "consentContentList": [
+                    {
+                        "consentContentId": 155,
+                        "consentId": 54,
+                        "langCode": "TH",
+                        "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                        "contentHtml": null,
+                        "consentVersion": "3.0.1",
+                        "revision": 1,
+                        "createdDate": "08/12/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "08/12/2025",
+                        "operatedBy": "PPTEST"
+                    },
+                    {
+                        "consentContentId": 156,
+                        "consentId": 54,
+                        "langCode": "EN",
+                        "contentText": "Cross selling KS Group",
+                        "contentHtml": "<p>Cross selling KS group</p>",
+                        "consentVersion": "3.0.1",
+                        "revision": 1,
+                        "createdDate": "08/12/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "08/12/2025",
+                        "operatedBy": "PPTEST"
+                    }
+                ],
+                "consentChannelGroupList": [
+                    {
+                        "channelGroupId": 54,
+                        "consentId": 54,
+                        "channelCodeList": "All",
+                        "subjectEn": null,
+                        "subjectTh": null,
+                        "createdDate": "08/12/2025 11:55:30",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "08/12/2025 11:55:30",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": null,
+                        "operatedBy": null,
+                        "consentContentList": [
+                            {
+                                "consentContentId": 155,
+                                "consentId": 54,
+                                "langCode": "TH",
+                                "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                                "contentHtml": null,
+                                "consentVersion": "3.0.1",
+                                "revision": 1,
+                                "createdDate": "08/12/2025 11:55:31",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "08/12/2025 11:55:31",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "08/12/2025 11:55:31",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 54
+                            },
+                            {
+                                "consentContentId": 156,
+                                "consentId": 54,
+                                "langCode": "EN",
+                                "contentText": "Cross selling KS Group",
+                                "contentHtml": "<p>Cross selling KS group</p>",
+                                "consentVersion": "3.0.1",
+                                "revision": 1,
+                                "createdDate": "08/12/2025 11:55:31",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "08/12/2025 11:55:31",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "08/12/2025 11:55:31",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 54
+                            }
+                        ]
+                    }
+                ],
+                "insuranceProductCode": null,
+                "profileTypeCode": null
+            },
+            {
+                "consentId": 53,
+                "consentTypeCode": "101",
+                "defaultLang": "TH",
+                "description": "NMC 101",
+                "consentVersion": "3.0.1",
+                "majorRevision": 4,
+                "revision": 1,
+                "commuFlag": "N",
+                "consentStatus": "N",
+                "required": "N",
+                "consentOptType": "OPT_IN",
+                "consentOwnerId": null,
+                "effectiveDate": "15/10/2025",
+                "latestVersion": "N",
+                "createdDate": "30/09/2025 03:10:32",
+                "createdBy": "PPTEST",
+                "updatedDate": "30/09/2025 03:10:32",
+                "updatedBy": "PPTEST",
+                "operatedDate": "30/09/2025 03:10:32",
+                "operatedBy": "PPTEST",
+                "businessTypeList": [
+                    {
+                        "businessTypeCode": "001",
+                        "businessTypeNameEn": "Business_Type_001",
+                        "businessTypeNameTh": "บริษัท 001",
+                        "seq": 2,
+                        "consentCompanyList": [
+                            {
+                                "consentCompanyId": 190,
+                                "consentId": 53,
+                                "companyCode": "KGIB",
+                                "insurerCode": "KGIB",
+                                "insurerNameTh": "ทดสอบ NMC 15/08",
+                                "insurerNameEn": "Test NMC 15/08",
+                                "seq": 1,
+                                "createdDate": "30/09/2025 03:10:32",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "30/09/2025 03:10:32",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "30/09/2025 00:00:00",
+                                "operatedBy": "PPTEST"
+                            }
+                        ]
+                    }
+                ],
+                "consentEntityList": [
+                    {
+                        "consentId": 53,
+                        "entityCode": "AYCAP",
+                        "createdDate": "30/09/2025 03:10:32",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "30/09/2025 03:10:32",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    },
+                    {
+                        "consentId": 53,
+                        "entityCode": "TCS",
+                        "createdDate": "30/09/2025 03:10:32",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "30/09/2025 03:10:32",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    }
+                ],
+                "consentContentList": [
+                    {
+                        "consentContentId": 153,
+                        "consentId": 53,
+                        "langCode": "TH",
+                        "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                        "contentHtml": "<p><strong style=\"color:red\">ความยินยอมในการเปิดเผยข้อมูล</strong></p>",
+                        "consentVersion": "3.0.1",
+                        "revision": 1,
+                        "createdDate": "30/09/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "30/09/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "30/09/2025",
+                        "operatedBy": "PPTEST"
+                    },
+                    {
+                        "consentContentId": 154,
+                        "consentId": 53,
+                        "langCode": "EN",
+                        "contentText": "Cross selling KS Group",
+                        "contentHtml": "<p>Cross selling KS group</p>",
+                        "consentVersion": "3.0.1",
+                        "revision": 1,
+                        "createdDate": "30/09/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "30/09/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "30/09/2025",
+                        "operatedBy": "PPTEST"
+                    }
+                ],
+                "consentChannelGroupList": [
+                    {
+                        "channelGroupId": 53,
+                        "consentId": 53,
+                        "channelCodeList": "ALL",
+                        "subjectEn": null,
+                        "subjectTh": null,
+                        "createdDate": "08/12/2025 11:47:34",
+                        "createdBy": "admin",
+                        "updatedDate": "08/12/2025 11:47:34",
+                        "updatedBy": "admin",
+                        "operatedDate": null,
+                        "operatedBy": null,
+                        "consentContentList": [
+                            {
+                                "consentContentId": 153,
+                                "consentId": 53,
+                                "langCode": "TH",
+                                "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                                "contentHtml": "<p><strong style=\"color:red\">ความยินยอมในการเปิดเผยข้อมูล</strong></p>",
+                                "consentVersion": "3.0.1",
+                                "revision": 1,
+                                "createdDate": "30/09/2025 03:10:32",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "30/09/2025 03:10:32",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "30/09/2025 03:10:32",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 53
+                            },
+                            {
+                                "consentContentId": 154,
+                                "consentId": 53,
+                                "langCode": "EN",
+                                "contentText": "Cross selling KS Group",
+                                "contentHtml": "<p>Cross selling KS group</p>",
+                                "consentVersion": "3.0.1",
+                                "revision": 1,
+                                "createdDate": "30/09/2025 03:10:32",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "30/09/2025 03:10:32",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "30/09/2025 03:10:32",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 53
+                            }
+                        ]
+                    }
+                ],
+                "insuranceProductCode": null,
+                "profileTypeCode": null
+            },
+            {
+                "consentId": 52,
+                "consentTypeCode": "101",
+                "defaultLang": "TH",
+                "description": "NMC 101",
+                "consentVersion": "3.0.0",
+                "majorRevision": 3,
+                "revision": 1,
+                "commuFlag": "N",
+                "consentStatus": "Y",
+                "required": "N",
+                "consentOptType": "OPT_IN",
+                "consentOwnerId": null,
+                "effectiveDate": "15/08/2025",
+                "latestVersion": "Y",
+                "createdDate": "15/08/2025 07:53:34",
+                "createdBy": "PPTEST",
+                "updatedDate": "15/08/2025 07:53:34",
+                "updatedBy": "PPTEST",
+                "operatedDate": "15/08/2025 07:58:04",
+                "operatedBy": "job_scheduler",
+                "businessTypeList": [
+                    {
+                        "businessTypeCode": "001",
+                        "businessTypeNameEn": "Business_Type_001",
+                        "businessTypeNameTh": "บริษัท 001",
+                        "seq": 2,
+                        "consentCompanyList": [
+                            {
+                                "consentCompanyId": 189,
+                                "consentId": 52,
+                                "companyCode": "KGIB",
+                                "insurerCode": "KGIB",
+                                "insurerNameTh": "ทดสอบ NMC 15/08",
+                                "insurerNameEn": "Test NMC 15/08",
+                                "seq": 1,
+                                "createdDate": "15/08/2025 07:53:34",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "15/08/2025 07:53:34",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "15/08/2025 00:00:00",
+                                "operatedBy": "PPTEST"
+                            }
+                        ]
+                    }
+                ],
+                "consentEntityList": [
+                    {
+                        "consentId": 52,
+                        "entityCode": "AYCAP",
+                        "createdDate": "15/08/2025 07:53:34",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025 07:53:34",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    },
+                    {
+                        "consentId": 52,
+                        "entityCode": "TCS",
+                        "createdDate": "15/08/2025 07:53:34",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025 07:53:34",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    }
+                ],
+                "consentContentList": [
+                    {
+                        "consentContentId": 151,
+                        "consentId": 52,
+                        "langCode": "TH",
+                        "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                        "contentHtml": "<p>ความยินยอมในการเปิดเผยข้อมูล</p>",
+                        "consentVersion": "3.0.0",
+                        "revision": 1,
+                        "createdDate": "15/08/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "15/08/2025",
+                        "operatedBy": "PPTEST"
+                    },
+                    {
+                        "consentContentId": 152,
+                        "consentId": 52,
+                        "langCode": "EN",
+                        "contentText": "Cross selling KS Group",
+                        "contentHtml": "<p>Cross selling KS group</p>",
+                        "consentVersion": "3.0.0",
+                        "revision": 1,
+                        "createdDate": "15/08/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "15/08/2025",
+                        "operatedBy": "PPTEST"
+                    }
+                ],
+                "consentChannelGroupList": [
+                    {
+                        "channelGroupId": 52,
+                        "consentId": 52,
+                        "channelCodeList": "ALL",
+                        "subjectEn": null,
+                        "subjectTh": null,
+                        "createdDate": "08/12/2025 11:47:34",
+                        "createdBy": "admin",
+                        "updatedDate": "08/12/2025 11:47:34",
+                        "updatedBy": "admin",
+                        "operatedDate": null,
+                        "operatedBy": null,
+                        "consentContentList": [
+                            {
+                                "consentContentId": 151,
+                                "consentId": 52,
+                                "langCode": "TH",
+                                "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                                "contentHtml": "<p>ความยินยอมในการเปิดเผยข้อมูล</p>",
+                                "consentVersion": "3.0.0",
+                                "revision": 1,
+                                "createdDate": "15/08/2025 07:53:34",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "15/08/2025 07:53:34",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "15/08/2025 07:53:34",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 52
+                            },
+                            {
+                                "consentContentId": 152,
+                                "consentId": 52,
+                                "langCode": "EN",
+                                "contentText": "Cross selling KS Group",
+                                "contentHtml": "<p>Cross selling KS group</p>",
+                                "consentVersion": "3.0.0",
+                                "revision": 1,
+                                "createdDate": "15/08/2025 07:53:34",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "15/08/2025 07:53:34",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "15/08/2025 07:53:34",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 52
+                            }
+                        ]
+                    }
+                ],
+                "insuranceProductCode": null,
+                "profileTypeCode": null
+            },
+            {
+                "consentId": 51,
+                "consentTypeCode": "101",
+                "defaultLang": "TH",
+                "description": "NMC 101",
+                "consentVersion": "2.0.0",
+                "majorRevision": 2,
+                "revision": 1,
+                "commuFlag": "N",
+                "consentStatus": "Y",
+                "required": "N",
+                "consentOptType": "OPT_IN",
+                "consentOwnerId": null,
+                "effectiveDate": "15/08/2025",
+                "latestVersion": "N",
+                "createdDate": "15/08/2025 07:53:25",
+                "createdBy": "PPTEST",
+                "updatedDate": "15/08/2025 07:53:25",
+                "updatedBy": "PPTEST",
+                "operatedDate": "15/08/2025 07:58:04",
+                "operatedBy": "job_scheduler",
+                "businessTypeList": [
+                    {
+                        "businessTypeCode": "001",
+                        "businessTypeNameEn": "Business_Type_001",
+                        "businessTypeNameTh": "บริษัท 001",
+                        "seq": 2,
+                        "consentCompanyList": [
+                            {
+                                "consentCompanyId": 188,
+                                "consentId": 51,
+                                "companyCode": "KGIB",
+                                "insurerCode": "KGIB",
+                                "insurerNameTh": "ทดสอบ NMC 15/08",
+                                "insurerNameEn": "Test NMC 15/08",
+                                "seq": 1,
+                                "createdDate": "15/08/2025 07:53:25",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "15/08/2025 07:53:25",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "15/08/2025 00:00:00",
+                                "operatedBy": "PPTEST"
+                            }
+                        ]
+                    }
+                ],
+                "consentEntityList": [
+                    {
+                        "consentId": 51,
+                        "entityCode": "AYCAP",
+                        "createdDate": "15/08/2025 07:53:25",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025 07:53:25",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    },
+                    {
+                        "consentId": 51,
+                        "entityCode": "TCS",
+                        "createdDate": "15/08/2025 07:53:25",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025 07:53:25",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    }
+                ],
+                "consentContentList": [
+                    {
+                        "consentContentId": 149,
+                        "consentId": 51,
+                        "langCode": "TH",
+                        "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                        "contentHtml": "<p>ความยินยอมในการเปิดเผยข้อมูล</p>",
+                        "consentVersion": "2.0.0",
+                        "revision": 1,
+                        "createdDate": "15/08/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "15/08/2025",
+                        "operatedBy": "PPTEST"
+                    },
+                    {
+                        "consentContentId": 150,
+                        "consentId": 51,
+                        "langCode": "EN",
+                        "contentText": "Cross selling KS Group",
+                        "contentHtml": "<p>Cross selling KS group</p>",
+                        "consentVersion": "2.0.0",
+                        "revision": 1,
+                        "createdDate": "15/08/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "15/08/2025",
+                        "operatedBy": "PPTEST"
+                    }
+                ],
+                "consentChannelGroupList": [
+                    {
+                        "channelGroupId": 51,
+                        "consentId": 51,
+                        "channelCodeList": "ALL",
+                        "subjectEn": null,
+                        "subjectTh": null,
+                        "createdDate": "08/12/2025 11:47:34",
+                        "createdBy": "admin",
+                        "updatedDate": "08/12/2025 11:47:34",
+                        "updatedBy": "admin",
+                        "operatedDate": null,
+                        "operatedBy": null,
+                        "consentContentList": [
+                            {
+                                "consentContentId": 149,
+                                "consentId": 51,
+                                "langCode": "TH",
+                                "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                                "contentHtml": "<p>ความยินยอมในการเปิดเผยข้อมูล</p>",
+                                "consentVersion": "2.0.0",
+                                "revision": 1,
+                                "createdDate": "15/08/2025 07:53:25",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "15/08/2025 07:53:25",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "15/08/2025 07:53:25",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 51
+                            },
+                            {
+                                "consentContentId": 150,
+                                "consentId": 51,
+                                "langCode": "EN",
+                                "contentText": "Cross selling KS Group",
+                                "contentHtml": "<p>Cross selling KS group</p>",
+                                "consentVersion": "2.0.0",
+                                "revision": 1,
+                                "createdDate": "15/08/2025 07:53:25",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "15/08/2025 07:53:25",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "15/08/2025 07:53:25",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 51
+                            }
+                        ]
+                    }
+                ],
+                "insuranceProductCode": null,
+                "profileTypeCode": null
+            },
+            {
+                "consentId": 50,
+                "consentTypeCode": "101",
+                "defaultLang": "TH",
+                "description": "NMC 101",
+                "consentVersion": "1.0.0",
+                "majorRevision": 1,
+                "revision": 1,
+                "commuFlag": "N",
+                "consentStatus": "Y",
+                "required": "N",
+                "consentOptType": "OPT_IN",
+                "consentOwnerId": null,
+                "effectiveDate": "15/08/2025",
+                "latestVersion": "N",
+                "createdDate": "15/08/2025 07:53:00",
+                "createdBy": "PPTEST",
+                "updatedDate": "15/08/2025 07:53:00",
+                "updatedBy": "PPTEST",
+                "operatedDate": "15/08/2025 07:58:04",
+                "operatedBy": "job_scheduler",
+                "businessTypeList": [
+                    {
+                        "businessTypeCode": "001",
+                        "businessTypeNameEn": "Business_Type_001",
+                        "businessTypeNameTh": "บริษัท 001",
+                        "seq": 2,
+                        "consentCompanyList": [
+                            {
+                                "consentCompanyId": 187,
+                                "consentId": 50,
+                                "companyCode": "KGIB",
+                                "insurerCode": "KGIB",
+                                "insurerNameTh": "ทดสอบ NMC 15/08",
+                                "insurerNameEn": "Test NMC 15/08",
+                                "seq": 1,
+                                "createdDate": "15/08/2025 07:53:00",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "15/08/2025 07:53:00",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "15/08/2025 00:00:00",
+                                "operatedBy": "PPTEST"
+                            }
+                        ]
+                    }
+                ],
+                "consentEntityList": [
+                    {
+                        "consentId": 50,
+                        "entityCode": "AYCAP",
+                        "createdDate": "15/08/2025 07:53:00",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025 07:53:00",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    },
+                    {
+                        "consentId": 50,
+                        "entityCode": "TCS",
+                        "createdDate": "15/08/2025 07:53:00",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025 07:53:00",
+                        "updatedBy": "PPTEST",
+                        "entityFullNameTh": null,
+                        "entityFullNameEn": null
+                    }
+                ],
+                "consentContentList": [
+                    {
+                        "consentContentId": 147,
+                        "consentId": 50,
+                        "langCode": "TH",
+                        "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                        "contentHtml": "<p>ความยินยอมในการเปิดเผยข้อมูล</p>",
+                        "consentVersion": "1.0.0",
+                        "revision": 1,
+                        "createdDate": "15/08/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "15/08/2025",
+                        "operatedBy": "PPTEST"
+                    },
+                    {
+                        "consentContentId": 148,
+                        "consentId": 50,
+                        "langCode": "EN",
+                        "contentText": "Cross selling KS Group",
+                        "contentHtml": "<p>Cross selling KS group</p>",
+                        "consentVersion": "1.0.0",
+                        "revision": 1,
+                        "createdDate": "15/08/2025",
+                        "createdBy": "PPTEST",
+                        "updatedDate": "15/08/2025",
+                        "updatedBy": "PPTEST",
+                        "operatedDate": "15/08/2025",
+                        "operatedBy": "PPTEST"
+                    }
+                ],
+                "consentChannelGroupList": [
+                    {
+                        "channelGroupId": 50,
+                        "consentId": 50,
+                        "channelCodeList": "ALL",
+                        "subjectEn": null,
+                        "subjectTh": null,
+                        "createdDate": "08/12/2025 11:47:34",
+                        "createdBy": "admin",
+                        "updatedDate": "08/12/2025 11:47:34",
+                        "updatedBy": "admin",
+                        "operatedDate": null,
+                        "operatedBy": null,
+                        "consentContentList": [
+                            {
+                                "consentContentId": 147,
+                                "consentId": 50,
+                                "langCode": "TH",
+                                "contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+                                "contentHtml": "<p>ความยินยอมในการเปิดเผยข้อมูล</p>",
+                                "consentVersion": "1.0.0",
+                                "revision": 1,
+                                "createdDate": "15/08/2025 07:53:00",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "15/08/2025 07:53:00",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "15/08/2025 07:53:00",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 50
+                            },
+                            {
+                                "consentContentId": 148,
+                                "consentId": 50,
+                                "langCode": "EN",
+                                "contentText": "Cross selling KS Group",
+                                "contentHtml": "<p>Cross selling KS group</p>",
+                                "consentVersion": "1.0.0",
+                                "revision": 1,
+                                "createdDate": "15/08/2025 07:53:00",
+                                "createdBy": "PPTEST",
+                                "updatedDate": "15/08/2025 07:53:00",
+                                "updatedBy": "PPTEST",
+                                "operatedDate": "15/08/2025 07:53:00",
+                                "operatedBy": "PPTEST",
+                                "channelGroupId": 50
+                            }
+                        ]
+                    }
+                ],
+                "insuranceProductCode": null,
+                "profileTypeCode": null
+            }
+        ]
+    },
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": null
+}

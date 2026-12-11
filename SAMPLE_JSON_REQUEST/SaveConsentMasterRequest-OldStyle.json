@@ -1,0 +1,46 @@
+{
+	"consentMaster": {
+		"consentId": null,
+		"consentTypeCode": "101",
+		"defaultLang": "TH",
+		"description": "NMC 101",
+		"consentVersion": "3.0.1",
+		"commuFlag": "N",
+		"inActiveFlag": "N",
+		"required": "N",
+		"consentOptType": "OPT_IN",
+		"effectiveDate": "15/10/2025",
+		"proceedBy": "PPTEST",
+		"system": "CARD",
+		"reconsentFlag": "Y",
+		"consentCompanyList": [
+			{
+				"companyCode": "KGIB",
+				"insurerCode": "KGIB",
+				"insurerNameTh": "ทดสอบ NMC 15/08",
+				"insurerNameEn": "Test NMC 15/08",
+				"businessTypeCode": "001",
+				"seq": 1
+			}
+		],
+		"consentContentList": [
+			{
+				"contentHtml": "<style lang=\"scss\" scoped>\n.ql-align-center {\ntext-align: center;\n}\n.ql-align-right {\ntext-align: right;\n}\n.ql-align-justify {\ntext-align: justify;\n}\n</style>",
+				"contentText": "ความยินยอมในการเปิดเผยข้อมูล",
+				"langCode": "TH"
+			},
+			{
+				"contentHtml": "<p>Cross selling KS group</p>",
+				"contentText": "Cross selling KS Group",
+				"langCode": "EN"
+			}
+		],
+		"consentEntityList": [
+			{
+				"entityCode": "AYCAP",
+				"entityFullNameTh": "บริษัท อยุธยา แคปปิตอล เซอร์วิสเซส จำกัด",
+				"entityFullNameEn": "Ayudhya Capital Services Company Limited"
+			}
+		]
+	}
+}

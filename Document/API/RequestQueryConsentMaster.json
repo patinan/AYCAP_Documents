@@ -1,0 +1,16 @@
+{
+    "consentId": null,
+    "consentTypeCode": [
+        "03"
+    ],  
+    "consentVersion": null,
+    "langCode": null,
+    "entityCode": ["AYCAP"],
+    "proceedBy": null,
+    "companyCode": null,
+    "insurerCode": null,
+    "consentStatus": "",
+    "effectiveDate": null,
+    "latestVersion": "N",
+    xxx"consentChannel" : ["UCHOOSE"]
+}

@@ -1,0 +1,21 @@
+{
+	"consentId": 8,
+	"consentTypeCode": [
+		"01"
+	],
+	"consentVersion": "Product2",
+	"langCode": "TH",
+	"entityCode": [
+		"AYCAP",
+		"GCS",
+		"KCC",
+		"TMS"
+	],
+	"proceedBy": null,
+	"companyCode": null,
+	"insurerCode": null,
+	"consentStatus": "Y",
+	"effectiveDate": "20/12/2021",
+	"latestVersion": "N",
+	"consentChannel": ["All"]
+}

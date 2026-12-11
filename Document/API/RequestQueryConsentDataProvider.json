@@ -1,0 +1,19 @@
+{
+  "customerKey": "9999999",
+  "accountNo": "",
+  "consentTypeCode": [
+    "401",
+    "402",
+    "403",
+    "404",
+    "405"
+  ],
+  "entityCode": [
+    "AYCAP"
+  ],
+  "dataConsumer": [
+    "Kbank"
+  ],
+  "logging": "Y",
+  "requestByChannel": "UCHOOSE"
+}

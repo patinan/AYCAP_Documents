@@ -1,0 +1,33 @@
+{
+  "customerKey": "9999999",
+  "accountNo": "9999999999999999",
+  "entityCode": "AYCAP",
+  "proceedBy": "IT API",
+  "dataConsumer": "Kbank",
+  "action": "Y",
+  "channelCode": "BAY",
+  "objective": "เพื่อพิจารณาอนุมัติสินเชื่อ",
+  "serviceList": [
+    {
+      "consentTypeCode": "401",
+      "serviceVersion": "v1",
+      "permission": "accounts_detail"
+    },
+    {
+      "consentTypeCode": "402",
+      "serviceVersion": "v1",
+      "permission": "outstanding_balances"
+    }
+  ],
+  "dataSet": "creditcard",
+  "consentDateTime": "2026-07-03 11:00:00",
+  "consentPeriodStartDate": "2026-07-03 11:00:00",
+  "consentPeriodEndDate": "2027-07-03 11:00:00",
+  "dataProvider": "AYCAP",
+  "idp": "Kbank",
+  "transactionId": "TXN-20260703-0001",
+  "dataPeriod": "12",
+  "consentType": "R",
+  "outsourceService": "BAY",
+  "token": "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+}

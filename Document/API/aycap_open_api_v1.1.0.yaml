@@ -1,0 +1,1216 @@
+openapi: 3.0.0
+servers:
+  # Added by API Auto Mocking Plugin
+  - description: SwaggerHub API Auto Mocking
+    url: https://virtserver.swaggerhub.com/patinan/AYCAP/1.1.0
+info:
+  version: 1.1.0
+  title: Sample Password Flow OAuth2 Project
+  description: >-
+    This is an example of using OAuth2 Password Flow in a specification to
+    describe security to your API.
+security:
+  - password:
+      - read
+      - write
+paths:
+  /example:
+    get:
+      summary: Server example operation
+      description: >-
+        This is an example operation to show how security is applied to the
+        call.
+      responses:
+        '200':
+          description: OK
+  /ping:
+    get:
+      summary: Server heartbeat operation
+      description: >-
+        This operation shows how to override the global security defined above,
+        as we want to open it up for all users.
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: pong
+  /user:
+    get:
+      summary: Server example operation
+      description: A User object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/xml:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/user'
+                xml:
+                  name: user
+  /suppress-prefer/{accountNo}:
+    get:
+      summary: Get suppress prefer value
+      parameters: 
+        - in: path
+          name: accountNo
+          schema:
+            type: string
+          required: true
+          description: Account no. to receive suppress value
+      description: Get suppress prefer value
+      responses:
+        '200':
+          description: OK
+          content:
+            application/xml:
+              schema:
+                type: object
+                xml:
+                  name: object
+                properties:
+                  suppressPrefer:
+                    type: object
+                    xml:
+                      name: suppress-prefer
+                    properties:
+                      accountNumber:
+                        type: string
+                        example: 4505780000226240
+                      channel:
+                        type: string
+                        example: PDPA_OBJECT_RIGHT
+                      channelId:
+                        type: string
+                        example: 37
+                      masterType:
+                        type: string
+                        example: PDPA_RIGHT
+                      insertDate:
+                        type: string
+                        example: "01/01/2024 00:00:00"
+                      flagType:
+                        type: string
+                        example: SUPPRESS
+                      note:
+                        type: string
+                        example: ""
+                  customerProfile:
+                    type: string
+                    xml:
+                      name: customerProfile
+                    example: ""
+                  accountSegment:
+                    type: string
+                    xml:
+                      name: accountSegment
+                    example: ""
+                  code:
+                    type: string
+                    description: Code "0" is success, code "003" is success but not found customer data
+                    xml:
+                      name: code
+                    example: "003"
+                  desc:
+                    type: string
+                    xml:
+                      name: desc
+                    example: Success
+                  accountEligible:
+                    type: string
+                    xml:
+                      name: accountEligible
+                    example: ""
+  /consent-service/v1/consent-profile-your-data/save:
+    post:
+      tags:
+        - Consent Profile Your Data
+      operationId: saveConsentDataProvider
+      summary: Save Your Data consent of a Data Consumer (SaveConsentDataProvider)
+      description: |-
+        บันทึกข้อมูล Consent Your Data (Consent Type ที่ Codebook CONSENT_TYPE_CODE ETC3 = 'YourData', 401 - 405) ของ Data Consumer.
+        1 Request บันทึกได้หลาย Consent Type ผ่าน `serviceList`; field อื่นทุก field ใช้ร่วมกันทุกรายการของ serviceList
+        (1 Request = 1 Data Consumer, 1 action, 1 channel).
+
+        **Business rules**
+        - ถ้าไม่พบ Profile (CONSENT_PROFILE, system CARD) จาก customerKey + accountNo จะสร้าง Profile ใหม่ (พบมากกว่า 1 Profile ตอบ error code 12)
+        - consent_id = Consent Master ที่ Publish ล่าสุดของ consentTypeCode และ entityCode (ไม่ต้องส่ง consentId)
+        - ถ้ามี Action ของ Profile, consent_id และ dataConsumer อยู่แล้วจะ Update ถ้าไม่มีจะ Insert (CONSENT_ACTION_DATA_PROVIDER)
+        - Insert CONSENT_ACTION_DATA_PROVIDER_HISTORY และ LOG_DATA_PROVIDER (SOURCE = SAVE) 1 แถวต่อ 1 รายการของ serviceList ทุกครั้งที่ Save สำเร็จ
+        - ทุก Action ของ Request ได้ Consent Receipt ID ใหม่ร่วมกัน 1 เลข
+        - consentType = R: บังคับ consentPeriodStartDate, consentPeriodEndDate และ dataPeriod;
+          consentType = O: ไม่ต้องส่ง 3 field นี้ (ถ้าส่งมาจะบันทึกตามที่ส่ง)
+        - dataPeriod ที่ส่งมา (ทั้ง O และ R) ต้องเป็น Code ที่ Active ของ Codebook DATA_PERIOD_YOUR_DATA (ปัจจุบัน 06, 12)
+        - Response = Profile และทุก Action Your Data ของ Profile เรียงตาม actionDataProviderId
+
+        **Response status** — ทุก Error Code ในตารางนี้ตอบ HTTP 200; ผลการทำงานดูจาก `status` (SUCCESS / FAIL) และ `errorCode`
+        (Token ไม่ถูกต้อง / หมดอายุ หรือ JSON ผิดรูปแบบ จะถูกตอบจาก Framework ก่อนเข้า API)
+
+        | Error Code | Error Detail |
+        |---|---|
+        | 0 | %param parameter is required field |
+        | 0 | Length of %param parameter is over, it cannot be more than %totalCharacters characters |
+        | 0 | Consent type parameter must be O (One Time) or R (Recurring) |
+        | 1 | Invalid consent type code {consentTypeCode}, only a Your Data consent type can be saved |
+        | 2 | Invalid action code |
+        | 3 | Invalid channel code |
+        | 4 | Invalid entity code |
+        | 5 | API save consent data provider does not support action 'W' (withdraw) |
+        | 6 | Consent Datetime : format should be yyyy-mm-dd HH:mm:ss (ex : 2001-01-01 00:00:00) |
+        | 7 | Consent Period End Date : format should be yyyy-mm-dd HH:mm:ss (ex : 2001-01-01 00:00:00) |
+        | 8 | Consent period end date parameter is required when consent type is R (Recurring) |
+        | 9 | Duplicate consent type code {consentTypeCode} in the service list |
+        | 10 | Not found published consent master of consent type code {consentTypeCode} for entity code {entityCode} |
+        | 11 | Cannot reject the consent type code {consentTypeCode}, because the consent master is required accept |
+        | 12 | Cannot save consent data provider because more than one consent profile is found. |
+        | 13 | Consent Datetime : less than Last Update Datetime from Consent Action Data Provider |
+        | 14 | Cannot get consent receipt ID |
+        | 15 | Consent Period Start Date : format should be yyyy-mm-dd HH:mm:ss (ex : 2001-01-01 00:00:00) |
+        | 16 | Consent period start date parameter is required when consent type is R (Recurring) |
+        | 17 | Data period parameter is required when consent type is R (Recurring) |
+        | 18 | Data period parameter must be {dataPeriodList} (Code ที่ Active ของ Codebook DATA_PERIOD_YOUR_DATA เช่น "06 or 12") |
+        | 500 | Internal Server Error |
+
+        กรณี Field ไม่ผ่านการตรวจหลายรายการ (error code 0) message จะมีทุกข้อความ คั่นด้วยการขึ้นบรรทัดใหม่ (\n)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveConsentDataProviderRequest'
+            examples:
+              recurring:
+                summary: Recurring consent of 2 consent types
+                value:
+                  customerKey: "9999999"
+                  accountNo: "9999999999999999"
+                  entityCode: "AYCAP"
+                  proceedBy: "IT API"
+                  dataConsumer: "Kbank"
+                  action: "Y"
+                  channelCode: "BAY"
+                  objective: "เพื่อพิจารณาอนุมัติสินเชื่อ"
+                  serviceList:
+                    - consentTypeCode: "401"
+                      serviceVersion: "v1"
+                      permission: "accounts_detail"
+                    - consentTypeCode: "402"
+                      serviceVersion: "v1"
+                      permission: "outstanding_balances"
+                  dataSet: "creditcard"
+                  consentDateTime: "2026-07-03 11:00:00"
+                  consentPeriodStartDate: "2026-07-03 11:00:00"
+                  consentPeriodEndDate: "2027-07-03 11:00:00"
+                  dataProvider: "AYCAP"
+                  idp: "Kbank"
+                  transactionId: "TXN-20260703-0001"
+                  dataPeriod: "12"
+                  consentType: "R"
+                  outsourceService: "BAY"
+                  token: "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+      responses:
+        '200':
+          description: OK (status SUCCESS and every error code of the table, status FAIL, are answered with HTTP 200)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveConsentDataProviderResponse'
+              examples:
+                success:
+                  summary: SUCCESS
+                  value:
+                    data:
+                      profileId: 20381
+                      customerKey: "9999999"
+                      accountNo: "9999999999999999"
+                      entityCode: "AYCAP"
+                      createdDate: "23/11/2026 17:29:19"
+                      createdBy: "IT API"
+                      updatedDate: "23/11/2026 17:29:19"
+                      updatedBy: "IT API"
+                      operatedDate: "23/11/2026 17:29:19"
+                      operatedBy: "IT API"
+                      consentActionDataProviderList:
+                        - actionDataProviderId: 10103
+                          profileId: 20381
+                          consentId: 70057
+                          action: "Y"
+                          actionName: "Accept consent NON-PDPA"
+                          consentVersion: "2.0.0"
+                          latestVersion: "2.0.0"
+                          channelCode: "BAY"
+                          consentTypeCode: "401"
+                          dataConsumer: "Kbank"
+                          objective: "เพื่อพิจารณาอนุมัติสินเชื่อ"
+                          dataSet: "creditcard"
+                          serviceVersion: "v1"
+                          permission: "accounts_detail"
+                          consentPeriodStartDate: "03/07/2026 11:00:00"
+                          consentPeriodEndDate: "03/07/2027 11:00:00"
+                          dataProvider: "AYCAP"
+                          idp: "Kbank"
+                          dataPeriod: "12"
+                          consentType: "R"
+                          outsourceService: "BAY"
+                          token: "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+                          transactionId: "TXN-20260703-0001"
+                          createdDate: "03/07/2026 11:00:00"
+                          createdBy: "IT API"
+                          updatedDate: "03/07/2026 11:00:00"
+                          updatedBy: "IT API"
+                          operatedDate: "23/11/2026 17:29:19"
+                          operatedBy: "IT API"
+                        - actionDataProviderId: 10104
+                          profileId: 20381
+                          consentId: 70058
+                          action: "Y"
+                          actionName: "Accept consent NON-PDPA"
+                          consentVersion: "1.0.0"
+                          latestVersion: "1.0.0"
+                          channelCode: "BAY"
+                          consentTypeCode: "402"
+                          dataConsumer: "Kbank"
+                          objective: "เพื่อพิจารณาอนุมัติสินเชื่อ"
+                          dataSet: "creditcard"
+                          serviceVersion: "v1"
+                          permission: "outstanding_balances"
+                          consentPeriodStartDate: "03/07/2026 11:00:00"
+                          consentPeriodEndDate: "03/07/2027 11:00:00"
+                          dataProvider: "AYCAP"
+                          idp: "Kbank"
+                          dataPeriod: "12"
+                          consentType: "R"
+                          outsourceService: "BAY"
+                          token: "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+                          transactionId: "TXN-20260703-0001"
+                          createdDate: "03/07/2026 11:00:00"
+                          createdBy: "IT API"
+                          updatedDate: "03/07/2026 11:00:00"
+                          updatedBy: "IT API"
+                          operatedDate: "23/11/2026 17:29:19"
+                          operatedBy: "IT API"
+                    status: "SUCCESS"
+                    errorCode: null
+                    message: null
+                requiredField:
+                  summary: FAIL - error code 0 (field validation)
+                  value:
+                    data: null
+                    status: "FAIL"
+                    errorCode: 0
+                    message: "Customer key parameter is required field"
+                invalidDataPeriod:
+                  summary: FAIL - error code 18 (data period not in codebook DATA_PERIOD_YOUR_DATA)
+                  value:
+                    data: null
+                    status: "FAIL"
+                    errorCode: 18
+                    message: "Data period parameter must be 06 or 12"
+  /consent-service/v1/consent-profile-your-data/query:
+    post:
+      tags:
+        - Consent Profile Your Data
+      operationId: queryConsentDataProvider
+      summary: Query Your Data consent of Data Consumers (QueryConsentDataProvider)
+      description: |-
+        แสดงรายละเอียดข้อมูล Consent Profile Your Data (Consent Action, History และ Log ของ Data Provider).
+
+        **Business rules**
+        - ต้องส่ง customerKey หรือ accountNo อย่างน้อย 1 ค่า (ส่งทั้งคู่จะใช้เงื่อนไขทั้งคู่)
+        - ค่าว่างหรือค่าซ้ำใน List (consentTypeCode, entityCode, dataConsumer) จะถูกตัดออก และ List ที่ว่างหมายถึงไม่กรองด้วย Field นั้น
+        - ค้น Profile (CONSENT_PROFILE, system CARD) ที่มี History ของ Consent Type ที่เป็น Your Data ตรงตามเงื่อนไขอย่างน้อย 1 รายการ
+          ถ้าไม่พบจะตอบ error code 1 และไม่ Insert Log
+        - logging = Y: Insert LOG_DATA_PROVIDER (SOURCE = SEARCH, CHANNEL = requestByChannel) 1 แถวต่อ Profile ที่พบ
+          หลัง Query จึงแสดงใน consentLogDataProvider ของการเรียกครั้งถัดไป; logging = N ไม่ Insert Log
+        - consentProfileList เรียงตาม profileId;
+          consentActionDataProviderList เรียงตาม actionDataProviderId;
+          consentActionDataProviderHistoryList เรียงตาม OPERATED_DATE DESC, UPDATED_DATE DESC, CONSENT_ID DESC, ACTION_DATA_PROVIDER_HISTORY_ID DESC;
+          consentLogDataProvider เรียงตาม CONSENT_DATE_TIME DESC, LOG_ID DESC
+        - Log ที่ source = SEARCH แสดงเสมอ ส่วน Log ที่ source = SAVE แสดงเฉพาะที่ตรงกับ consentTypeCode และ dataConsumer ที่ส่งมา Query
+
+        **Response status** — ทุก Error Code ในตารางนี้ตอบ HTTP 200; ผลการทำงานดูจาก `status` (SUCCESS / FAIL) และ `errorCode`
+        (Token ไม่ถูกต้อง / หมดอายุ หรือ JSON ผิดรูปแบบ จะถูกตอบจาก Framework ก่อนเข้า API)
+
+        | Error Code | Error Detail |
+        |---|---|
+        | 0 | Customer key or Account no parameter is required field |
+        | 0 | Logging parameter is required field |
+        | 0 | Length of %param parameter is over, it cannot be more than %totalCharacters characters |
+        | 1 | Not found consent profile |
+        | 2 | Invalid consent type code {consentTypeCode}, only a Your Data consent type can be queried |
+        | 3 | Invalid logging parameter, it should be Y or N |
+        | 4 | Request by channel parameter is required field when logging is Y |
+        | 5 | Invalid request by channel {requestByChannel} |
+        | 500 | Internal Server Error |
+
+        กรณี Field ไม่ผ่านการตรวจหลายรายการ (error code 0) message จะมีทุกข้อความ คั่นด้วยการขึ้นบรรทัดใหม่ (\n)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryConsentDataProviderRequest'
+            examples:
+              byCustomerKey:
+                summary: Query by customer key with logging
+                value:
+                  customerKey: "9999999"
+                  accountNo: ""
+                  consentTypeCode:
+                    - "401"
+                    - "402"
+                    - "403"
+                    - "404"
+                    - "405"
+                  entityCode:
+                    - "AYCAP"
+                  dataConsumer:
+                    - "Kbank"
+                  logging: "Y"
+                  requestByChannel: "UCHOOSE"
+      responses:
+        '200':
+          description: OK (status SUCCESS and every error code of the table, status FAIL, are answered with HTTP 200)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryConsentDataProviderResponse'
+              examples:
+                success:
+                  summary: SUCCESS
+                  value:
+                    data:
+                      consentProfileList:
+                        - profileId: 20381
+                          customerKey: "9999999"
+                          accountNo: "9999999999999999"
+                          entityCode: "AYCAP"
+                          createdDate: "23/11/2026 17:29:19"
+                          createdBy: "IT API"
+                          updatedDate: "23/11/2026 17:29:19"
+                          updatedBy: "IT API"
+                          operatedDate: "23/11/2026 17:29:19"
+                          operatedBy: "IT API"
+                          consentActionDataProviderList:
+                            - actionDataProviderId: 10103
+                              profileId: 20381
+                              consentId: 70057
+                              action: "Y"
+                              actionName: "Accept consent NON-PDPA"
+                              consentVersion: "2.0.0"
+                              latestVersion: "2.0.0"
+                              channelCode: "BAY"
+                              consentTypeCode: "401"
+                              dataConsumer: "Kbank"
+                              objective: "เพื่อพิจารณาอนุมัติสินเชื่อ"
+                              dataSet: "creditcard"
+                              serviceVersion: "v1"
+                              permission: "accounts_detail"
+                              consentPeriodStartDate: "03/07/2026 11:00:00"
+                              consentPeriodEndDate: "03/07/2027 11:00:00"
+                              dataProvider: "AYCAP"
+                              idp: "Kbank"
+                              dataPeriod: "12"
+                              consentType: "R"
+                              outsourceService: "BAY"
+                              token: "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+                              transactionId: "TXN-20260703-0001"
+                              createdDate: "03/07/2026 11:00:00"
+                              createdBy: "IT API"
+                              updatedDate: "03/07/2026 11:00:00"
+                              updatedBy: "IT API"
+                              operatedDate: "23/11/2026 17:29:19"
+                              operatedBy: "IT API"
+                            - actionDataProviderId: 10104
+                              profileId: 20381
+                              consentId: 70058
+                              action: "Y"
+                              actionName: "Accept consent NON-PDPA"
+                              consentVersion: "1.0.0"
+                              latestVersion: "1.0.0"
+                              channelCode: "BAY"
+                              consentTypeCode: "402"
+                              dataConsumer: "Kbank"
+                              objective: "เพื่อพิจารณาอนุมัติสินเชื่อ"
+                              dataSet: "creditcard"
+                              serviceVersion: "v1"
+                              permission: "outstanding_balances"
+                              consentPeriodStartDate: "03/07/2026 11:00:00"
+                              consentPeriodEndDate: "03/07/2027 11:00:00"
+                              dataProvider: "AYCAP"
+                              idp: "Kbank"
+                              dataPeriod: "12"
+                              consentType: "R"
+                              outsourceService: "BAY"
+                              token: "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+                              transactionId: "TXN-20260703-0001"
+                              createdDate: "03/07/2026 11:00:00"
+                              createdBy: "IT API"
+                              updatedDate: "03/07/2026 11:00:00"
+                              updatedBy: "IT API"
+                              operatedDate: "23/11/2026 17:29:19"
+                              operatedBy: "IT API"
+                          consentActionDataProviderHistoryList:
+                            - actionDataProviderHistoryId: 10118
+                              profileId: 20381
+                              consentId: 70058
+                              consentTypeCode: "402"
+                              action: "Y"
+                              consentVersion: "1.0.0"
+                              latestVersion: "1.0.0"
+                              channelCode: "BAY"
+                              dataConsumer: "Kbank"
+                              objective: "เพื่อพิจารณาอนุมัติสินเชื่อ"
+                              dataSet: "creditcard"
+                              permission: "outstanding_balances"
+                              serviceVersion: "v1"
+                              consentPeriodStartDate: "03/07/2026 11:00:00"
+                              consentPeriodEndDate: "03/07/2027 11:00:00"
+                              dataProvider: "AYCAP"
+                              idp: "Kbank"
+                              dataPeriod: "12"
+                              consentType: "R"
+                              outsourceService: "BAY"
+                              token: "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+                              transactionId: "TXN-20260703-0001"
+                              createdDate: "03/07/2026 11:00:00"
+                              createdBy: "IT API"
+                              updatedDate: "03/07/2026 11:00:00"
+                              updatedBy: "IT API"
+                              operatedDate: "23/11/2026 17:29:19"
+                              operatedBy: "IT API"
+                            - actionDataProviderHistoryId: 10117
+                              profileId: 20381
+                              consentId: 70057
+                              consentTypeCode: "401"
+                              action: "Y"
+                              consentVersion: "2.0.0"
+                              latestVersion: "2.0.0"
+                              channelCode: "BAY"
+                              dataConsumer: "Kbank"
+                              objective: "เพื่อพิจารณาอนุมัติสินเชื่อ"
+                              dataSet: "creditcard"
+                              permission: "accounts_detail"
+                              serviceVersion: "v1"
+                              consentPeriodStartDate: "03/07/2026 11:00:00"
+                              consentPeriodEndDate: "03/07/2027 11:00:00"
+                              dataProvider: "AYCAP"
+                              idp: "Kbank"
+                              dataPeriod: "12"
+                              consentType: "R"
+                              outsourceService: "BAY"
+                              token: "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+                              transactionId: "TXN-20260703-0001"
+                              createdDate: "03/07/2026 11:00:00"
+                              createdBy: "IT API"
+                              updatedDate: "03/07/2026 11:00:00"
+                              updatedBy: "IT API"
+                              operatedDate: "23/11/2026 17:29:19"
+                              operatedBy: "IT API"
+                          consentLogDataProvider:
+                            - logId: 10135
+                              profileId: 20381
+                              actionDataProviderHistoryId: null
+                              consentDateTime: "23/11/2026 17:29:20"
+                              source: "SEARCH"
+                            - logId: 10134
+                              profileId: 20381
+                              actionDataProviderHistoryId: 10118
+                              consentDateTime: "03/07/2026 11:00:00"
+                              source: "SAVE"
+                            - logId: 10133
+                              profileId: 20381
+                              actionDataProviderHistoryId: 10117
+                              consentDateTime: "03/07/2026 11:00:00"
+                              source: "SAVE"
+                    status: "SUCCESS"
+                    errorCode: null
+                    message: null
+                notFound:
+                  summary: FAIL - error code 1 (no profile found)
+                  value:
+                    data: null
+                    status: "FAIL"
+                    errorCode: 1
+                    message: "Not found consent profile"
+components:
+  schemas: 
+    user:
+      type: object
+      description: user object
+      properties:
+        id:
+          type: integer
+          description: The user ID.
+          example: 1234
+        username:
+          type: string
+          description: The user name.
+          example: "Hello guy"
+    SaveConsentDataProviderRequest:
+      type: object
+      description: >-
+        Request of SaveConsentDataProvider. Every field except serviceList is shared by all the consent types
+        of serviceList.
+      required:
+        - customerKey
+        - accountNo
+        - entityCode
+        - proceedBy
+        - dataConsumer
+        - action
+        - channelCode
+        - objective
+        - serviceList
+        - dataSet
+        - consentDateTime
+        - dataProvider
+        - idp
+        - transactionId
+        - consentType
+        - outsourceService
+        - token
+      properties:
+        customerKey:
+          type: string
+          maxLength: 50
+          description: รหัสลูกค้า
+          example: "9999999"
+        accountNo:
+          type: string
+          maxLength: 50
+          description: รหัส Account
+          example: "9999999999999999"
+        entityCode:
+          type: string
+          maxLength: 50
+          description: ข้อมูล AYCAP Entity (Codebook ENTITY_CODE) เช่น AYCAP, GCS, KCC, TCS, TGIB, TLAB, KGIB, KLAB, KGS
+          example: "AYCAP"
+        proceedBy:
+          type: string
+          maxLength: 50
+          description: ผู้สร้างข้อมูล (บันทึกใน CREATED_BY / UPDATED_BY)
+          example: "IT API"
+        dataConsumer:
+          type: string
+          maxLength: 50
+          description: Data Consumer ที่ลูกค้าอนุญาตให้รับข้อมูลที่ DP เปิดเผยตามวัตถุประสงค์ (ข้อความ ไม่มี Codebook)
+          example: "Kbank"
+        action:
+          type: string
+          maxLength: 1
+          enum: ["Y", "N", "P"]
+          description: >-
+            สถานะความยินยอม (Codebook CONSENT_ACTION) Y = Accept, N = Reject, P = Pending.
+            ไม่รับ W (Withdraw) - error code 5
+          example: "Y"
+        channelCode:
+          type: string
+          maxLength: 50
+          description: ช่องทางในการทำ Action (Codebook CHANNEL_CD)
+          example: "BAY"
+        objective:
+          type: string
+          maxLength: 255
+          description: วัตถุประสงค์ที่ลูกค้าจะใช้ชุดข้อมูล เช่น เพื่อพิจารณาอนุมัติสินเชื่อ, เพื่อบริหารจัดการทางการเงิน
+          example: "เพื่อพิจารณาอนุมัติสินเชื่อ"
+        serviceList:
+          type: array
+          minItems: 1
+          description: รายการ Consent Type ที่ให้ความยินยอม อย่างน้อย 1 รายการ และ consentTypeCode ห้ามซ้ำ (error code 9)
+          items:
+            $ref: '#/components/schemas/SaveConsentDataProviderServiceItem'
+        dataSet:
+          type: string
+          maxLength: 50
+          description: ชุดข้อมูลที่ขอให้เปิดเผย (deposit, emoney, creditcard) บันทึกตามที่ส่ง
+          example: "creditcard"
+        consentDateTime:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          description: >-
+            วันเวลาที่ลูกค้าให้ความยินยอมสำเร็จ Format yyyy-MM-dd HH:mm:ss (บันทึกใน UPDATED_DATE)
+            ต้องไม่น้อยกว่าวันที่ Update ล่าสุดของ Action เดิม (error code 13)
+          example: "2026-07-03 11:00:00"
+        consentPeriodStartDate:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          description: >-
+            วันที่ความยินยอมเริ่มใช้งาน กรณี Recurring Format yyyy-MM-dd HH:mm:ss.
+            บังคับเมื่อ consentType = R (error code 16)
+          example: "2026-07-03 11:00:00"
+        consentPeriodEndDate:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          description: >-
+            วันที่ความยินยอมสิ้นสุด กรณี Recurring Format yyyy-MM-dd HH:mm:ss.
+            บังคับเมื่อ consentType = R (error code 8)
+          example: "2027-07-03 11:00:00"
+        dataProvider:
+          type: string
+          maxLength: 50
+          description: Data Provider ที่ลูกค้าเลือกให้เปิดเผยข้อมูลให้ Data Consumer
+          example: "AYCAP"
+        idp:
+          type: string
+          maxLength: 100
+          description: IDP ที่ลูกค้าใช้ยืนยันตัวตน (ข้อความหรือ Code บันทึกตามที่ส่ง)
+          example: "Kbank"
+        transactionId:
+          type: string
+          maxLength: 255
+          description: เลขที่อ้างอิงในการทำรายการ
+          example: "TXN-20260703-0001"
+        dataPeriod:
+          type: string
+          maxLength: 2
+          description: >-
+            ช่วงข้อมูลย้อนหลัง กรณี Recurring เป็น Code ที่ Active ของ Codebook DATA_PERIOD_YOUR_DATA
+            (ปัจจุบัน 06 = ย้อนหลัง 6 เดือน, 12 = ย้อนหลัง 12 เดือน) - error code 18.
+            บังคับเมื่อ consentType = R (error code 17)
+          example: "12"
+        consentType:
+          type: string
+          maxLength: 1
+          enum: ["O", "R"]
+          description: ประเภทความยินยอม O = One Time, R = Recurring
+          example: "R"
+        outsourceService:
+          type: string
+          maxLength: 50
+          description: ผู้ให้บริการสนับสนุนการส่งข้อมูลผ่านระบบส่งข้อมูลดิจิทัล
+          example: "BAY"
+        token:
+          type: string
+          description: Code อ้างอิงการขอให้ DP เปิดเผยข้อมูลแต่ละครั้ง รูปแบบ JWT (nvarchar(max))
+          example: "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+    SaveConsentDataProviderServiceItem:
+      type: object
+      description: >-
+        One Your Data consent type of serviceList. consent_id is the latest published Consent Master of
+        consentTypeCode and entityCode (no consentId is sent).
+      required:
+        - consentTypeCode
+        - serviceVersion
+        - permission
+      properties:
+        consentTypeCode:
+          type: string
+          maxLength: 100
+          description: Consent Type Code ที่เป็น Your Data (Codebook CONSENT_TYPE_CODE ETC3 = 'YourData') 401, 402, 403, 404, 405
+          example: "401"
+        serviceVersion:
+          type: string
+          maxLength: 50
+          description: Version ของฝั่ง NDID
+          example: "v1"
+        permission:
+          type: string
+          maxLength: 100
+          description: >-
+            ข้อมูลที่ลูกค้าเปิดเผยสำหรับชุดข้อมูลบัตรเครดิต เช่น accounts_detail, outstanding_balances,
+            transactions_detail, scheduled_payments, statements_detail
+          example: "accounts_detail"
+    QueryConsentDataProviderRequest:
+      type: object
+      description: >-
+        Request of QueryConsentDataProvider. customerKey or accountNo is required (both are used when both
+        are sent). An empty or repeated value of a list is removed; an empty list means no filter.
+      required:
+        - logging
+      properties:
+        customerKey:
+          type: string
+          maxLength: 50
+          description: รหัสลูกค้า (ต้องส่ง customerKey หรือ accountNo อย่างน้อย 1 ค่า)
+          example: "9999999"
+        accountNo:
+          type: string
+          maxLength: 50
+          description: รหัส Account (ต้องส่ง customerKey หรือ accountNo อย่างน้อย 1 ค่า)
+          example: "9999999999999999"
+        consentTypeCode:
+          type: array
+          description: Consent Type Code ที่เป็น Your Data (401 - 405) ถ้าไม่ระบุจะหาทุก Consent Type ของ Your Data
+          items:
+            type: string
+          example: ["401", "402"]
+        entityCode:
+          type: array
+          description: ข้อมูล Entity ของ Profile ถ้าไม่ระบุจะหาทุก Entity
+          items:
+            type: string
+          example: ["AYCAP"]
+        dataConsumer:
+          type: array
+          description: Data Consumer ที่ลูกค้าอนุญาตให้รับข้อมูล ถ้าไม่ระบุจะหาทุก Data Consumer
+          items:
+            type: string
+          example: ["Kbank"]
+        logging:
+          type: string
+          maxLength: 1
+          enum: ["Y", "N"]
+          description: >-
+            Y = Insert LOG_DATA_PROVIDER (SOURCE = SEARCH) 1 แถวต่อ Profile ที่พบ, N = ไม่ Insert Log.
+            ค่าอื่นตอบ error code 3
+          example: "Y"
+        requestByChannel:
+          type: string
+          maxLength: 50
+          description: >-
+            ช่องทางในการ Query (Codebook CHANNEL_CD) บันทึกใน CHANNEL ของ LOG_DATA_PROVIDER.
+            บังคับเมื่อ logging = Y (error code 4)
+          example: "UCHOOSE"
+    SaveConsentDataProviderResponse:
+      type: object
+      properties:
+        data:
+          allOf:
+            - $ref: '#/components/schemas/ConsentProfileDataProvider'
+          nullable: true
+          description: The profile and all its Your Data consent actions; null when status = FAIL
+        status:
+          type: string
+          enum: ["SUCCESS", "FAIL"]
+          description: สถานะการตอบกลับ
+        errorCode:
+          type: integer
+          nullable: true
+          description: Error Code ที่เกิดขึ้นในการ process business logic; null when status = SUCCESS
+        message:
+          type: string
+          nullable: true
+          description: รายละเอียดข้อมูลอื่นๆ ในการตอบกลับ
+    QueryConsentDataProviderResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          nullable: true
+          description: null when status = FAIL
+          properties:
+            consentProfileList:
+              type: array
+              description: Profiles found, sorted by profileId
+              items:
+                $ref: '#/components/schemas/ConsentProfileDataProviderDetail'
+        status:
+          type: string
+          enum: ["SUCCESS", "FAIL"]
+          description: สถานะการตอบกลับ
+        errorCode:
+          type: integer
+          nullable: true
+          description: Error Code ที่เกิดขึ้นในการ process business logic; null when status = SUCCESS
+        message:
+          type: string
+          nullable: true
+          description: รายละเอียดข้อมูลอื่นๆ ในการตอบกลับ
+    ConsentProfileDataProvider:
+      type: object
+      description: CONSENT_PROFILE with all its Your Data consent actions (response of SaveConsentDataProvider)
+      properties:
+        profileId:
+          type: integer
+          format: int64
+          description: รหัสของ CONSENT_PROFILE (Running no.)
+          example: 20381
+        customerKey:
+          type: string
+          description: Ref Customer key
+          example: "9999999"
+        accountNo:
+          type: string
+          description: รหัส Account (ที่ทำบัตรเครดิต)
+          example: "9999999999999999"
+        entityCode:
+          type: string
+          description: ข้อมูล AYCAP Entity
+          example: "AYCAP"
+        createdDate:
+          type: string
+          description: วันที่สร้างข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "23/11/2026 17:29:19"
+        createdBy:
+          type: string
+          description: ชื่อผู้ที่สร้างข้อมูล
+          example: "IT API"
+        updatedDate:
+          type: string
+          description: วันที่แก้ไขข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "23/11/2026 17:29:19"
+        updatedBy:
+          type: string
+          description: ชื่อผู้ที่แก้ไขข้อมูล
+          example: "IT API"
+        operatedDate:
+          type: string
+          description: วันที่มีการดำเนินการข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "23/11/2026 17:29:19"
+        operatedBy:
+          type: string
+          description: ผู้ดำเนินการทำข้อมูล
+          example: "IT API"
+        consentActionDataProviderList:
+          type: array
+          description: ทุก Action Your Data ของ Profile เรียงตาม actionDataProviderId
+          items:
+            $ref: '#/components/schemas/ConsentActionDataProvider'
+    ConsentProfileDataProviderDetail:
+      type: object
+      description: >-
+        CONSENT_PROFILE of QueryConsentDataProvider with its Your Data consent actions, action history and log
+      properties:
+        profileId:
+          type: integer
+          format: int64
+          description: เลข Running Number ของ CONSENT_PROFILE
+          example: 20381
+        customerKey:
+          type: string
+          description: Ref Customer key
+          example: "9999999"
+        accountNo:
+          type: string
+          description: รหัส Account (ที่ทำบัตรเครดิต)
+          example: "9999999999999999"
+        entityCode:
+          type: string
+          description: ข้อมูล AYCAP Entity
+          example: "AYCAP"
+        createdDate:
+          type: string
+          description: วันที่สร้างข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "23/11/2026 17:29:19"
+        createdBy:
+          type: string
+          description: ชื่อผู้ที่สร้างข้อมูล
+          example: "IT API"
+        updatedDate:
+          type: string
+          description: วันที่แก้ไขข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "23/11/2026 17:29:19"
+        updatedBy:
+          type: string
+          description: ชื่อผู้ที่แก้ไขข้อมูล
+          example: "IT API"
+        operatedDate:
+          type: string
+          description: วันที่มีการดำเนินการข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "23/11/2026 17:29:19"
+        operatedBy:
+          type: string
+          description: ผู้ดำเนินการทำข้อมูล
+          example: "IT API"
+        consentActionDataProviderList:
+          type: array
+          description: Action Your Data ของ Profile ตามเงื่อนไข เรียงตาม actionDataProviderId
+          items:
+            $ref: '#/components/schemas/ConsentActionDataProvider'
+        consentActionDataProviderHistoryList:
+          type: array
+          description: >-
+            History เรียงตาม OPERATED_DATE DESC, UPDATED_DATE DESC, CONSENT_ID DESC,
+            ACTION_DATA_PROVIDER_HISTORY_ID DESC
+          items:
+            $ref: '#/components/schemas/ConsentActionDataProviderHistory'
+        consentLogDataProvider:
+          type: array
+          description: >-
+            Log เรียงตาม CONSENT_DATE_TIME DESC, LOG_ID DESC. source = SEARCH แสดงเสมอ ส่วน source = SAVE
+            แสดงเฉพาะที่ตรงกับ consentTypeCode และ dataConsumer ที่ส่งมา Query
+          items:
+            $ref: '#/components/schemas/ConsentLogDataProvider'
+    ConsentActionDataProvider:
+      type: object
+      description: One row of CONSENT_ACTION_DATA_PROVIDER (one consent and Data Consumer of the profile)
+      properties:
+        actionDataProviderId:
+          type: integer
+          format: int64
+          description: รหัสของ CONSENT_ACTION_DATA_PROVIDER (Running Number)
+          example: 10103
+        profileId:
+          type: integer
+          format: int64
+          description: รหัส Profile ID จาก table CONSENT_PROFILE
+          example: 20381
+        consentId:
+          type: integer
+          format: int64
+          description: รหัส Consent ID จาก table CONSENT_MASTER
+          example: 70057
+        action:
+          type: string
+          description: Action ของ consent (Y, N, P)
+          example: "Y"
+        actionName:
+          type: string
+          description: รายละเอียดของ Action (Codebook CONSENT_ACTION ฟิลด์ ETC5)
+          example: "Accept consent NON-PDPA"
+        consentVersion:
+          type: string
+          description: เลข Version ของ Consent Master ที่ลูกค้าให้ความยินยอม
+          example: "2.0.0"
+        latestVersion:
+          type: string
+          description: เลข Master consent version ล่าสุด
+          example: "2.0.0"
+        channelCode:
+          type: string
+          description: ช่องทางในการทำ Action
+          example: "BAY"
+        consentTypeCode:
+          type: string
+          description: ชนิดของ Consent ที่เป็น Your Data (401 - 405)
+          example: "401"
+        dataConsumer:
+          type: string
+          description: Data Consumer ที่ลูกค้าอนุญาตให้รับข้อมูล
+          example: "Kbank"
+        objective:
+          type: string
+          description: วัตถุประสงค์ที่ลูกค้าจะใช้ชุดข้อมูล
+          example: "เพื่อพิจารณาอนุมัติสินเชื่อ"
+        dataSet:
+          type: string
+          description: ชุดข้อมูลที่ขอให้เปิดเผย (deposit, emoney, creditcard)
+          example: "creditcard"
+        serviceVersion:
+          type: string
+          description: Version ของฝั่ง NDID
+          example: "v1"
+        permission:
+          type: string
+          description: ข้อมูลที่ลูกค้าเปิดเผย
+          example: "accounts_detail"
+        consentPeriodStartDate:
+          type: string
+          nullable: true
+          description: วันที่ความยินยอมเริ่มใช้งาน กรณี Recurring (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "03/07/2026 11:00:00"
+        consentPeriodEndDate:
+          type: string
+          nullable: true
+          description: วันที่ความยินยอมสิ้นสุด กรณี Recurring (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "03/07/2027 11:00:00"
+        dataProvider:
+          type: string
+          description: Data Provider ที่ลูกค้าเลือกให้เปิดเผยข้อมูล
+          example: "AYCAP"
+        idp:
+          type: string
+          description: IDP ที่ลูกค้าใช้ยืนยันตัวตน
+          example: "Kbank"
+        dataPeriod:
+          type: string
+          nullable: true
+          description: ช่วงข้อมูลย้อนหลัง กรณี Recurring (06 = 6 เดือน, 12 = 12 เดือน)
+          example: "12"
+        consentType:
+          type: string
+          description: ประเภทความยินยอม (O = One Time, R = Recurring)
+          example: "R"
+        outsourceService:
+          type: string
+          description: ผู้ให้บริการสนับสนุนการส่งข้อมูลผ่านระบบส่งข้อมูลดิจิทัล
+          example: "BAY"
+        token:
+          type: string
+          description: Code อ้างอิงการขอให้ DP เปิดเผยข้อมูล (JWT)
+          example: "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+        transactionId:
+          type: string
+          description: เลขที่อ้างอิงในการทำรายการ
+          example: "TXN-20260703-0001"
+        createdDate:
+          type: string
+          description: วันที่สร้างข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "03/07/2026 11:00:00"
+        createdBy:
+          type: string
+          description: ชื่อผู้ที่สร้างข้อมูล
+          example: "IT API"
+        updatedDate:
+          type: string
+          description: วันที่แก้ไขข้อมูล = consentDateTime ของ Request (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "03/07/2026 11:00:00"
+        updatedBy:
+          type: string
+          description: ชื่อผู้ที่แก้ไขข้อมูล
+          example: "IT API"
+        operatedDate:
+          type: string
+          description: วันที่มีการดำเนินการข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "23/11/2026 17:29:19"
+        operatedBy:
+          type: string
+          description: ผู้ดำเนินการทำข้อมูล
+          example: "IT API"
+    ConsentActionDataProviderHistory:
+      type: object
+      description: One row of CONSENT_ACTION_DATA_PROVIDER_HISTORY (one row per saved service of every save)
+      properties:
+        actionDataProviderHistoryId:
+          type: integer
+          format: int64
+          description: เลข Running Number ของ CONSENT_ACTION_DATA_PROVIDER_HISTORY
+          example: 10117
+        profileId:
+          type: integer
+          format: int64
+          description: เลข Profile ID จาก table CONSENT_PROFILE
+          example: 20381
+        consentId:
+          type: integer
+          format: int64
+          description: เลข Consent ID จาก table CONSENT_MASTER
+          example: 70057
+        consentTypeCode:
+          type: string
+          description: ชนิดของ Consent ที่เป็น Your Data (401 - 405)
+          example: "401"
+        action:
+          type: string
+          description: Action ของ consent (Y, N, P)
+          example: "Y"
+        consentVersion:
+          type: string
+          description: เลข Version ของ Consent Master ที่ลูกค้าให้ความยินยอม
+          example: "2.0.0"
+        latestVersion:
+          type: string
+          description: เลข Master consent version ล่าสุด
+          example: "2.0.0"
+        channelCode:
+          type: string
+          description: ช่องทางในการทำ Action
+          example: "BAY"
+        dataConsumer:
+          type: string
+          description: Data Consumer ที่ลูกค้าอนุญาตให้รับข้อมูล
+          example: "Kbank"
+        objective:
+          type: string
+          description: วัตถุประสงค์ที่ลูกค้าจะใช้ชุดข้อมูล
+          example: "เพื่อพิจารณาอนุมัติสินเชื่อ"
+        dataSet:
+          type: string
+          description: ชุดข้อมูลที่ขอให้เปิดเผย (deposit, emoney, creditcard)
+          example: "creditcard"
+        permission:
+          type: string
+          description: ข้อมูลที่ลูกค้าเปิดเผย
+          example: "accounts_detail"
+        serviceVersion:
+          type: string
+          description: Version ของฝั่ง NDID
+          example: "v1"
+        consentPeriodStartDate:
+          type: string
+          nullable: true
+          description: วันที่ความยินยอมเริ่มใช้งาน กรณี Recurring (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "03/07/2026 11:00:00"
+        consentPeriodEndDate:
+          type: string
+          nullable: true
+          description: วันที่ความยินยอมสิ้นสุด กรณี Recurring (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "03/07/2027 11:00:00"
+        dataProvider:
+          type: string
+          description: Data Provider ที่ลูกค้าเลือกให้เปิดเผยข้อมูล
+          example: "AYCAP"
+        idp:
+          type: string
+          description: IDP ที่ลูกค้าใช้ยืนยันตัวตน
+          example: "Kbank"
+        dataPeriod:
+          type: string
+          nullable: true
+          description: ช่วงข้อมูลย้อนหลัง กรณี Recurring (06 = 6 เดือน, 12 = 12 เดือน)
+          example: "12"
+        consentType:
+          type: string
+          description: ประเภทความยินยอม (O = One Time, R = Recurring)
+          example: "R"
+        outsourceService:
+          type: string
+          description: ผู้ให้บริการสนับสนุนการส่งข้อมูลผ่านระบบส่งข้อมูลดิจิทัล
+          example: "BAY"
+        token:
+          type: string
+          description: Code อ้างอิงการขอให้ DP เปิดเผยข้อมูล (JWT)
+          example: "eyJhbGciOiJIUzI1NiJ9.xxxxx.yyyyy"
+        transactionId:
+          type: string
+          description: เลขที่อ้างอิงในการทำรายการ
+          example: "TXN-20260703-0001"
+        createdDate:
+          type: string
+          description: วันที่สร้างข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "03/07/2026 11:00:00"
+        createdBy:
+          type: string
+          description: ชื่อผู้ที่สร้างข้อมูล
+          example: "IT API"
+        updatedDate:
+          type: string
+          description: วันที่แก้ไขข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "03/07/2026 11:00:00"
+        updatedBy:
+          type: string
+          description: ชื่อผู้ที่แก้ไขข้อมูล
+          example: "IT API"
+        operatedDate:
+          type: string
+          description: วันที่มีการดำเนินการข้อมูล (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "23/11/2026 17:29:19"
+        operatedBy:
+          type: string
+          description: ผู้ดำเนินการทำข้อมูล
+          example: "IT API"
+    ConsentLogDataProvider:
+      type: object
+      description: One row of LOG_DATA_PROVIDER
+      properties:
+        logId:
+          type: integer
+          format: int64
+          description: เลข Running Number ของ LOG_DATA_PROVIDER
+          example: 10133
+        profileId:
+          type: integer
+          format: int64
+          description: เลข Profile ID จาก table CONSENT_PROFILE
+          example: 20381
+        actionDataProviderHistoryId:
+          type: integer
+          format: int64
+          nullable: true
+          description: เลข ID จาก table CONSENT_ACTION_DATA_PROVIDER_HISTORY (null เมื่อ source = SEARCH)
+          example: 10117
+        consentDateTime:
+          type: string
+          description: SAVE = updatedDate ของ History, SEARCH = วันเวลาที่ Query (dd/MM/yyyy HH:mm:ss ค.ศ.)
+          example: "03/07/2026 11:00:00"
+        source:
+          type: string
+          enum: ["SAVE", "SEARCH"]
+          description: ที่มาของ Log (SAVE = SaveConsentDataProvider, SEARCH = QueryConsentDataProvider)
+          example: "SAVE"
+  securitySchemes:
+    password:
+      type: oauth2
+      flows:
+        password:
+          tokenUrl: 'http://example.com/oauth/token'
+          scopes:
+            write: allows modifying resources
+            read: allows reading resources

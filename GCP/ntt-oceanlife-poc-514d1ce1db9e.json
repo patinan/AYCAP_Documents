@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "ntt-oceanlife-poc",
+  "private_key_id": "514d1ce1db9e7a8d5dbbf2ce6efe0c5b7473aa65",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDg1JiTIVs0nhLx\nAZj3nXNHx5i2txyr0UK3IKNM8DxXBLEuBbbj/TrE+GleN6rpaPU2ehOrL0Fv/DlC\n8/ZHToLNaDMNC94NEIjelw1Y+60ykO8E9/V2WzFGPpGd36OfXlulivs4a07Uo2pO\n8Ai4d3VALUSvxlIar7VG5Nvd/M7hptH+UEa0VD57bZx1XWdevATXHCrDnqhR5myQ\nUMu6LqjhfZWKw+MnKYmEeuRICSuhN48i0wjLpekHHsnCpL7yyhit3ChVmOEmcA8y\nmAx2RPoTMRBjb18CMw8EpLUvpYnMS3L/Bz4DT2kW3KeP1fPD5LTpOL6h9nBT1QD0\n+NvmknrLAgMBAAECggEAKSA6WI99c36G0HcOWB0A/VxRXvrXz8YTghQCSwyWvQQq\ntNRuw/2KRoV6ILXmGZQNZs2l02ZtfeKRRuIBZsHBw3kP/Y7yK0me/7h5xJEk+V7x\nmeMRj3jW5paDZHGIKJrGAN4PXh6i6NqLk6zsq3GOjRK6wbxxQFhrvHAYl96qqTPW\n1udDFPI2cBY8Ir9PQAiHCC+QK56OrQgjUdhxgjj6F/okH+2G2sIeFrebf9zWyl8K\n7UzUFo1PAvDxE2CibzwzfsmwrXBP0BiJNZInt9IFcsb113LTQtREZa/6bfQdarcS\njZbpjy9DPYYoUU4vf2mEi1VQIX64vw4gOt7mONt6YQKBgQD5qHzaFEhz71LEEwVM\nhh3ujGb36N4X/LehRTHZmaaalUyblkfPXEhSmuHMYW9GuvSWFXV7HTRIR7O2EhBx\nrC/IitJm0cvItpzGUsrRAXCuCYTENWI+JALVwRTjevPUWUkemHR6I3Z4MMHlek2a\ncAxqsyiLC8r64N2lO1GgPI/ohQKBgQDmiqe7ohGHBHINlD2VGCyABmceSTnPNbBI\nDEH7Nb9mg8s9j/84mhW6nEIBGvSjOrOcyuo1XyU67Fl69EekfbodrQyr7CloCdPw\nrVUw/jsdNhUB/CcJryH5q63iUjzIsYZyBt99RhN8iq02Q9yN/yxXxku/9H8fDYNK\nG4/OE7jfDwKBgQDaA2Yz0m6Kvz0ZeDqyXpQY0obAipwXelqo/BHSIbk5WJMzcwJ2\nc/G8IQB5R8SykWQxA8A5qIEVdXfb0N6HRYPcrk2Z+C7qsX0qOvZdmdJaSHmmFbAa\n77uCCkBBfgcbMnUFwMBGQF2eC4Xm7OyDpsFRE+6drcitWFx1g919/iT1OQKBgQCT\nXzNWCIY3zymxcH/lXSylMnKcs6aWxPVJOTy8f2E5ASrc0b4OysD1J4ox9q9H4PCM\nXFJXh9jez9Nre9iIWC6vZb3h8PePICkxgzwgM4RKahYHzM6PrDqFxa9EK9nbWVBe\nd/JJvJAcXvHW7I6C3wnTmlk1/e99REAXEYNd8tGNFQKBgQCv4L0uoHlLxREQ3w0Z\nsJZlMZ/GQCpW+zqGQIDzed9svkG9uWtGcRsuJu8Sj72dQTXy0TrJOFa7hIpbmKfu\nWIBoxapsAoGh89MeCuvBpcucP5YdmuOFPmh2KXpnrg3w99xUL7ztHCSLJgj9ukJQ\nJJClcCgARAbz3OacHoJEEe4mHw==\n-----END PRIVATE KEY-----\n",
+  "client_email": "github-deployer@ntt-oceanlife-poc.iam.gserviceaccount.com",
+  "client_id": "116502733496362328966",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/github-deployer%40ntt-oceanlife-poc.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
