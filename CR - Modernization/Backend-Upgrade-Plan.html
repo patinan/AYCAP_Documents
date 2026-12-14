@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผน Upgrade aycap-consent-backend : Java 21 / Java 25 / Spring Boot 3.5 / Spring Boot 4</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Sarabun', Tahoma, Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6; color: #333; background-color: #f5f5f5; padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; background-color: white; padding: 40px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); border-radius: 8px; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; font-size: 2.1em; }
+        h2 { color: #34495e; margin-top: 40px; margin-bottom: 20px; font-size: 1.7em; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; }
+        h3 { color: #555; margin-top: 30px; margin-bottom: 15px; font-size: 1.3em; }
+        h4 { color: #7f8c8d; margin-top: 20px; margin-bottom: 10px; font-size: 1.1em; }
+        p { margin-bottom: 10px; }
+        .meta-info { background-color: #ecf0f1; padding: 15px; border-radius: 5px; margin-bottom: 30px; }
+        .meta-info p { margin: 5px 0; }
+        .meta-info strong { color: #2c3e50; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background-color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        th { background-color: #3498db; color: white; padding: 10px 12px; text-align: left; font-weight: 600; vertical-align: top; }
+        td { padding: 10px 12px; border-bottom: 1px solid #ecf0f1; vertical-align: top; }
+        tr:hover { background-color: #f8f9fa; }
+        td.num, th.num { text-align: right; white-space: nowrap; }
+        td.center { text-align: center; }
+        tr.total td { font-weight: 700; background-color: #ecf0f1; border-top: 2px solid #3498db; }
+        code { background-color: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e74c3c; font-size: 0.9em; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 5px; overflow-x: auto; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 0.9em; line-height: 1.4; }
+        pre code { background-color: transparent; color: inherit; padding: 0; }
+        .alert { padding: 15px; margin: 20px 0; border-radius: 5px; border-left: 4px solid; }
+        .alert-info { background-color: #d1ecf1; border-color: #17a2b8; color: #0c5460; }
+        .alert-warning { background-color: #fff3cd; border-color: #ffc107; color: #856404; }
+        .alert-danger { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .alert-success { background-color: #d4edda; border-color: #28a745; color: #155724; }
+        .alert p:last-child { margin-bottom: 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin: 6px 0; }
+        td ul, td ol { margin-bottom: 0; margin-left: 20px; }
+        .toc { background-color: #f8f9fa; padding: 20px; border-radius: 5px; margin-bottom: 30px; }
+        .toc h3 { margin-top: 0; color: #2c3e50; }
+        .toc ul { list-style-type: none; margin-left: 0; margin-bottom: 0; }
+        .toc ul ul { margin-left: 20px; }
+        .toc li { margin: 5px 0; }
+        .toc a { color: #3498db; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 0.8em; font-weight: 600; margin-right: 5px; white-space: nowrap; }
+        .badge-high { background-color: #e74c3c; color: white; }
+        .badge-mid { background-color: #fd7e14; color: white; }
+        .badge-low { background-color: #28a745; color: white; }
+        .badge-verify { background-color: #6f42c1; color: white; }
+        .badge-pending { background-color: #ffc107; color: #333; }
+        .badge-done { background-color: #155724; color: white; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 15px; margin: 20px 0 30px; }
+        .summary-card { background: #f8f9fa; border: 1px solid #e3e6ea; border-radius: 6px; padding: 15px; }
+        .summary-card .label { font-size: 0.85em; color: #7f8c8d; }
+        .summary-card .value { font-size: 1.1em; font-weight: 600; color: #2c3e50; margin-top: 4px; }
+        .roadmap { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 20px 0 30px; }
+        .roadmap .step { flex: 1 1 150px; background: #f8f9fa; border: 2px solid #3498db; border-radius: 6px; padding: 12px; }
+        .roadmap .step.now { border-color: #95a5a6; }
+        .roadmap .step.target { border-color: #28a745; background: #eef9f0; }
+        .roadmap .step .ph { font-size: 0.8em; color: #7f8c8d; font-weight: 600; }
+        .roadmap .step .ver { font-weight: 700; color: #2c3e50; }
+        .roadmap .step .note { font-size: 0.85em; color: #555; }
+        .roadmap .arrow { align-self: center; color: #3498db; font-size: 1.4em; font-weight: 700; }
+        .checklist li { list-style: none; margin-left: -20px; }
+        .checklist li::before { content: "\2610  "; color: #3498db; }
+        .checklist li.done::before { content: "\2611  "; color: #28a745; }
+        .checklist li.partial::before { content: "\25D0  "; color: #fd7e14; }
+        .progress-note { display: block; font-size: 0.85em; color: #555; margin: 2px 0 6px; }
+        .badge-progress { background-color: #3498db; color: white; }
+        footer { margin-top: 40px; font-size: 0.85em; color: #7f8c8d; border-top: 1px solid #ecf0f1; padding-top: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<h1>แผน Upgrade aycap-consent-backend<br><small style="font-size:0.55em;color:#7f8c8d">Java 11 + Spring Boot 2.1.5 → Java 21 / Java 25 + Spring Boot 3.5 / Spring Boot 4.x</small></h1>
+<div class="meta-info">
+    <p><strong>โปรเจกต์:</strong> <code>aycap-consent-backend</code> (Maven, jar, MyBatis + SQL Server, OAuth2/JWT)</p>
+    <p><strong>สถานะปัจจุบัน:</strong> Spring Boot <code>2.1.5.RELEASE</code>, Java <code>11</code>, Spring Security OAuth2 (legacy) <code>2.3.6</code>, springfox <code>2.9.2</code></p>
+    <p><strong>เป้าหมายสุดท้าย:</strong> Java <code>25</code> (LTS) + Spring Boot <code>4.2.x</code> (General Availability 19 พ.ย. 2026, OSS support ถึง 31 ธ.ค. 2027)</p>
+</div>
+<div class="toc">
+    <h3>สารบัญ</h3>
+    <ul>
+        <li><a href="#s1">1. Executive Summary</a></li>
+        <li><a href="#s2">2. Version Compatibility and Support Lifecycle</a>
+            <ul>
+                <li><a href="#s2java">Java Version Compatibility</a></li>
+            </ul>
+        </li>
+        <li><a href="#s3">3. ลำดับการ Upgrade (Roadmap)</a></li>
+        <li><a href="#s4">4. ผลสำรวจโค้ดและจุดเสี่ยง</a></li>
+        <li><a href="#s5">5. เรื่องที่ใหญ่ที่สุด: เลิกใช้ spring-security-oauth2 (legacy)</a></li>
+        <li><a href="#s6">6. รายละเอียดแต่ละ Phase</a>
+            <ul>
+                <li><a href="#p0">Phase 0 – เตรียมความพร้อม</a></li>
+                <li><a href="#p1">Phase 1 – Spring Boot 2.7.18 + เปลี่ยนระบบ Security (Java 11)</a></li>
+                <li><a href="#p2">Phase 2 – Java 21 บน Spring Boot 2.7.18</a></li>
+                <li><a href="#p3">Phase 3 – Spring Boot 3.5 บน Java 21</a></li>
+                <li><a href="#p4">Phase 4 – Java 25 บน Spring Boot 3.5</a></li>
+                <li><a href="#p5">Phase 5 – Spring Boot 4.x บน Java 25</a></li>
+            </ul>
+        </li>
+        <li><a href="#s7">7. ตาราง Dependency: ปัจจุบัน → Spring Boot 3.5 → Spring Boot 4.x</a></li>
+        <li><a href="#s8">8. การเปลี่ยนชื่อ Property</a></li>
+        <li><a href="#s9">9. Build, Docker และเครื่องมือพัฒนา</a></li>
+        <li><a href="#s10">10. การทดสอบ (Regression Gate) และ Rollback</a></li>
+        <li><a href="#s11">11. ประมาณการ Man-day</a></li>
+        <li><a href="#s12">12. ติดตามความคืบหน้า</a></li>
+        <li><a href="#s13">13. แหล่งอ้างอิง</a></li>
+    </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s1">1. Executive Summary</h2>
+<div class="summary-grid">
+    <div class="summary-card"><div class="label">จำนวน Phase</div><div class="value">6 (Phase 0–5)</div></div>
+    <div class="summary-card"><div class="label">ประมาณการรวม</div><div class="value">32–48 man-day</div></div>
+    <div class="summary-card"><div class="label">ความเสี่ยงสูงสุด</div><div class="value">OAuth2 token endpoint</div></div>
+    <div class="summary-card"><div class="label">เปลี่ยน Database schema</div><div class="value">ไม่มี</div></div>
+    <div class="summary-card"><div class="label">กระทบ frontend</div><div class="value">ไม่มี</div></div>
+</div>
+<ul>
+    <li>ลำดับในการ upgrade มีดังนี้ <strong>Spring Boot 2.7 (Java 11) → Java 21 → Spring Boot 3.5 → Java 25 → Spring Boot 4.x</strong></li>
+    <li><strong>เนื่องจาก Spring Boot 3.5 หมด OSS support แล้ว</strong> (สิ้นสุด 30 มิ.ย. 2026 และ 3.5.16 เป็น patch OSS สุดท้าย) แผนนี้จึงใช้ 3.5 เป็น<em>จุดพักระหว่างทาง</em>เพื่อเก็บ deprecation และไม่ deploy 3.5 ขึ้น PROD</li>
+    <li><strong>Spring Boot 4.0 หมด OSS support วันที่ 31 ธ.ค. 2026</strong> จึงควร upgrade เป็น <strong>Spring Boot 4.2.x</strong> (4.2.0 General Availability 19 พ.ย. 2026, OSS ถึง 31 ธ.ค. 2027) ในกรณีที่มี library ที่ยังไม่รองรับ Spring Boot 4.2 ให้ใช้ Spring Boot 4.1.x (OSS ถึง 31 ก.ค. 2027) แทน</li>
+    <li><strong>งานใหญ่ที่สุดคือการเลิกใช้ <code>spring-security-oauth2</code> (legacy)</strong> เนื่องจากlibrary นี้ไม่มีเวอร์ชันสำหรับ Spring Boot 3 และระบบใช้มันทั้งในการออก token (<code>grant_type=password</code> ของหน้าเว็บ admin และ <code>client_credentials</code> ของ API ภายนอก) และในการตรวจ token แผนนี้ทำเรื่องนี้ตั้งแต่ Phase 1 บน Spring Boot 2.7 เพื่อแยกความเสี่ยงออกจากการย้าย jakarta</li>
+    <li>ทำครบทุก Phase แล้ว deploy ขึ้น PROD ครั้งเดียว ทุก Phase มี regression gate (Playwright E2E + ทดสอบด้วยมือ) และ rollback ได้ด้วย Docker image tag เดิม <strong>ไม่มีการเปลี่ยน Database schema</strong></li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s2">2. Version Compatibility and Support Lifecycle</h2>
+<table>
+    <tr><th>Spring Boot</th><th>Spring Framework / Security</th><th>Java ขั้นต่ำ</th><th>Java ที่รองรับ</th><th>Namespace</th><th>OSS support ถึง</th><th>บทบาทในแผน</th></tr>
+    <tr><td>2.1.5 (ปัจจุบัน)</td><td>5.1 / 5.1</td><td>8</td><td>8–12</td><td>javax</td><td>หมดแล้ว (2020)</td><td>จุดเริ่มต้น</td></tr>
+    <tr><td>2.7.18</td><td>5.3 / 5.7–5.8</td><td>8</td><td>8–21</td><td>javax</td><td>หมดแล้ว (พ.ย. 2023)</td><td>Phase 1–2</td></tr>
+    <tr><td>3.5.x (ล่าสุด 3.5.16)</td><td>6.2 / 6.5</td><td>17</td><td>17–25</td><td>jakarta (EE 10)</td><td>30 มิ.ย. 2026 (หมดแล้ว), commercial ถึง มิ.ย. 2032</td><td>Phase 3–4</td></tr>
+    <tr><td>4.0.x (ล่าสุด 4.0.10)</td><td>7.0 / 7.0</td><td>17</td><td>17–25</td><td>jakarta (EE 11)</td><td>31 ธ.ค. 2026</td><td>ไม่แนะนำ (หมดในเดือนนี้)</td></tr>
+    <tr><td>4.1.x (ล่าสุด 4.1.3)</td><td>7.x / 7.x</td><td>17</td><td>17–27</td><td>jakarta (EE 11)</td><td>31 ก.ค. 2027, commercial ถึง ก.ค. 2028</td><td>ทางสำรองของ Phase 5</td></tr>
+    <tr><td>4.2.x (ล่าสุด 4.2.0)</td><td>7.x / 7.x</td><td>17</td><td>17–27</td><td>jakarta (EE 11)</td><td>31 ธ.ค. 2027, commercial ถึง ธ.ค. 2028</td><td><strong>เป้าหมาย Phase 5</strong></td></tr>
+</table>
+<div class="alert alert-info">
+    <p><strong>Java:</strong> Spring Boot 3.x และ 4.x ต้องการ Java 17 ขึ้นไป แผนนี้ไม่ผ่าน Java 17 แต่ย้ายจาก Java 11 ไป Java 21 (LTS) เลยใน Phase 2 ขณะที่ยังอยู่บน Spring Boot 2.7.18 (ซึ่งรองรับถึง Java 21) เพื่อแยกปัญหาที่มาจาก JDK ออกจากการย้าย jakarta และ Security 6 ใน Phase 3 และ Java 21 ก็เป็น LTS ที่ Spring Boot 3.5 รองรับเต็มที่และเครื่องพัฒนามีอยู่แล้ว ส่วน Java 25 (LTS) คือเป้าหมายระยะยาวที่ใช้คู่กับ Spring Boot 4.2 (รองรับถึง Java 27)</p>
+    <p>ช่วง Java ของ 2.7.18, 3.5, 4.1 และ 4.2 มาจากหน้า System Requirements ของ docs.spring.io ส่วนวันสิ้นสุด support มาจาก endoflife.date (อัปเดต 1 ธ.ค. 2026)</p>
+</div>
+<h3 id="s2java">Java Version Compatibility</h3>
+<table>
+    <tr><th>Java</th><th>ประเภท</th><th>วันออก (GA)</th><th>Spring Boot ที่รองรับ</th><th>Eclipse Temurin support ถึง</th><th>Oracle JDK Premier / Extended support ถึง</th><th>บทบาทในแผน</th></tr>
+    <tr><td>11 (ปัจจุบัน)</td><td>LTS</td><td>25 ก.ย. 2018</td><td>2.1.5, 2.7.18 (3.x และ 4.x ไม่รองรับ)</td><td>31 ม.ค. 2032</td><td>30 ก.ย. 2023 (หมดแล้ว) / 31 ม.ค. 2032</td><td>จุดเริ่มต้น, Phase 1</td></tr>
+    <tr><td>17</td><td>LTS</td><td>14 ก.ย. 2021</td><td>2.7.18, 3.5.x, 4.0.x, 4.1.x, 4.2.x</td><td>31 ม.ค. 2029</td><td>30 ก.ย. 2026 (หมดแล้ว) / 30 ก.ย. 2029</td><td>ข้าม</td></tr>
+    <tr><td>21</td><td>LTS</td><td>19 ก.ย. 2023</td><td>2.7.18, 3.5.x, 4.0.x, 4.1.x, 4.2.x</td><td>30 ก.ย. 2031</td><td>30 ก.ย. 2028 / 30 ก.ย. 2031</td><td>Phase 2–3</td></tr>
+    <tr><td>25</td><td>LTS</td><td>16 ก.ย. 2025</td><td>3.5.x, 4.0.x, 4.1.x, 4.2.x (2.7.18 ไม่รองรับ)</td><td>30 ก.ย. 2033</td><td>30 ก.ย. 2030 / 30 ก.ย. 2033</td><td><strong>เป้าหมาย Phase 4–5</strong></td></tr>
+    <tr><td>26</td><td>non-LTS</td><td>17 มี.ค. 2026</td><td>4.1.x, 4.2.x</td><td>22 ก.ย. 2026 (หมดแล้ว)</td><td>18 ก.ย. 2026 (หมดแล้ว) / ไม่มี</td><td>ไม่ใช้ (non-LTS)</td></tr>
+    <tr><td>27</td><td>non-LTS</td><td>15 ก.ย. 2026</td><td>4.1.x, 4.2.x</td><td>23 มี.ค. 2027</td><td>31 มี.ค. 2027 / ไม่มี</td><td>ไม่ใช้ (non-LTS)</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s3">3. ลำดับการ Upgrade (Roadmap)</h2>
+<div class="roadmap">
+    <div class="step now"><div class="ph">ปัจจุบัน</div><div class="ver">Spring Boot 2.1.5 / Java 11</div><div class="note">legacy OAuth2, springfox</div></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><div class="ph">Phase 1</div><div class="ver">Spring Boot 2.7.18 / Java 11</div><div class="note">Security ใหม่ (JWT resource server), springdoc 1.x, ยังเป็น javax</div></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><div class="ph">Phase 2</div><div class="ver">Spring Boot 2.7.18 / Java 21</div><div class="note">เปลี่ยน JDK อย่างเดียว</div></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><div class="ph">Phase 3</div><div class="ver">Spring Boot 3.5.x / Java 21</div><div class="note">jakarta, Security 6, HttpClient 5 (ไม่เปลี่ยน JDK)</div></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><div class="ph">Phase 4</div><div class="ver">Spring Boot 3.5.x / Java 25</div><div class="note">เปลี่ยน JDK อย่างเดียว</div></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step target"><div class="ph">Phase 5 (เป้าหมาย)</div><div class="ver">Spring Boot 4.2.x / Java 25</div><div class="note">Jackson 3, Security 7, modular starters</div></div>
+</div>
+<h3>สาเหตุที่ต้อง upgrade เป็น Spring Boot 2.7 ก่อน</h3>
+<ul>
+    <li>Spring Boot ระบุให้อัปเกรดเป็น 2.7 ก่อนขึ้น 3.0 เพื่อให้เห็น deprecation warning ทั้งหมดและใช้ <code>spring-boot-properties-migrator</code> ได้ (เป็นตัวช่วยของ Spring Boot ใช้ตอน upgrade version เพื่อค้นหา property ใน <code>application*.properties</code> ที่มีการเปลี่ยนชื่อหรือเลิกใช้แล้ว)</li>
+    <li>Spring Security 5.7 ใน Spring Boot 2.7 มี <code>SecurityFilterChain</code>, <code>oauth2-resource-server</code> และ Nimbus JWT แล้ว จึง<strong>รื้อระบบ token บน javax ได้ก่อน</strong> โดยไม่ต้องย้าย jakarta พร้อมกัน ถ้าพัง จะรู้ทันทีว่าพังเพราะ security ไม่ใช่เพราะ namespace</li>
+    <li>2.7 หมด OSS support แล้ว แต่แผนนี้ไม่ deploy 2.7 ขึ้น PROD (ดูหัวข้อการ Release ด้านล่าง)</li>
+</ul>
+<h3>การ Release</h3>
+<ul>
+    <li>ทำทุก Phase (Phase 0–5) บน branch upgrade เดียวจนถึง Spring Boot 4.2.x + Java 25 แล้ว <strong>deploy ขึ้น PROD ครั้งเดียว</strong></li>
+    <li>แต่ละ Phase ต้องผ่าน regression gate (หัวข้อ 10) ก่อนเริ่ม Phase ถัดไป และติด tag ไว้ทุก Phase ถ้า regression ไม่ผ่านจะได้ย้อนดูได้ว่าเริ่มพังที่ Phase ไหน</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s4">4. ผลสำรวจโค้ดและจุดเสี่ยง</h2>
+<table>
+    <tr><th>หัวข้อ</th><th>สิ่งที่พบ</th><th>ผลกระทบ</th><th>ระดับ</th></tr>
+    <tr><td>OAuth2 Authorization Server</td><td><code>OAuth2AuthorizationServerConfig</code> ใช้ <code>@EnableAuthorizationServer</code>, <code>JdbcClientDetailsService</code> (ตาราง <code>OAUTH_CLIENT_DETAILS</code>), <code>JwtAccessTokenConverter</code> ที่ signing key เป็นค่า hard-code และ map path ไปที่ <code>/consent-service/v1/oauth/token</code></td><td>ไม่มีใน Spring Boot 3 ต้องเขียนใหม่ (ดูหัวข้อ 5)</td><td><span class="badge badge-high">สูง</span></td></tr>
+    <tr><td>OAuth2 Resource Server</td><td><code>OAuth2ResourceServerConfig</code> ใช้ <code>@EnableResourceServer</code>, <code>antMatchers</code> และ <code>hasRole(ADMIN/EXTERNAL)</code></td><td>เปลี่ยนเป็น <code>spring-boot-starter-oauth2-resource-server</code></td><td><span class="badge badge-high">สูง</span></td></tr>
+    <tr><td>การอ่าน profile จาก token</td><td><code>BaseController</code> (buId, roleCode, entityList) และ <code>JLOPermissionEvaluator</code> (menuRespList) cast <code>authentication.getDetails()</code> เป็น <code>OAuth2AuthenticationDetails</code> แล้วอ่าน claim <code>profile</code> (ใน <code>CommonUtil</code> บรรทัดนี้ถูก comment ไว้แล้ว)</td><td>ต้องเปลี่ยนไปอ่านจาก <code>Jwt</code> claims ผ่าน helper กลางตัวเดียว</td><td><span class="badge badge-high">สูง</span></td></tr>
+    <tr><td>Web security</td><td><code>SecurityConfiguration extends WebSecurityConfigurerAdapter</code>, <code>web.ignoring()</code> สำหรับ Swagger, <code>MethodSecurityConfig extends GlobalMethodSecurityConfiguration</code></td><td>ถูกลบใน Security 6 เปลี่ยนเป็น <code>SecurityFilterChain</code> bean และ <code>@EnableMethodSecurity</code></td><td><span class="badge badge-mid">กลาง</span></td></tr>
+    <tr><td>javax imports</td><td>validation 61, servlet 36, annotation 4, mail 2, xml.bind 1 (ส่วน javax.net.ssl, sql, naming, crypto, xml.parsers <strong>ไม่ต้องเปลี่ยน</strong> เพราะเป็นของ JDK)</td><td>ใช้ OpenRewrite recipe เปลี่ยนให้อัตโนมัติได้</td><td><span class="badge badge-low">ต่ำ</span></td></tr>
+    <tr><td>Swagger</td><td>springfox 2.9.2 และ 17 ไฟล์ที่ใช้ <code>@Api*</code></td><td>springfox ใช้กับ Spring Boot 2.6 ขึ้นไปไม่ได้ เปลี่ยนเป็น springdoc-openapi</td><td><span class="badge badge-mid">กลาง</span></td></tr>
+    <tr><td>RestTemplate + HttpClient 4</td><td><code>RestTemplateConfig</code> (suppress API) และ <code>ApiCommuController.restTemplateByPassSSL()</code> (commu API) สร้าง SSL แบบ trust-all ด้วย class ของ HttpClient 4 (<code>SSLConnectionSocketFactory</code>, <code>HttpClients.custom().setSSLSocketFactory</code>) ส่วน <code>InsuranceHashingApiAuthen</code> มีโค้ดชุดเดียวกันแต่ comment ไว้</td><td>Spring 6 รองรับเฉพาะ HttpClient 5 ต้องเขียนทั้ง 2 จุดใหม่ และ trust-all ปิดการตรวจ certificate</td><td><span class="badge badge-mid">กลาง</span></td></tr>
+    <tr><td>Property ใน profile file</td><td><code>application-sit.properties</code> และ <code>application-uat.properties</code> มี <code>spring.profiles.active=...</code></td><td>ตั้งแต่ Spring Boot 2.4 ถ้า profile file มี property นี้ <strong>แอปจะ start ไม่ขึ้น</strong> (InvalidConfigDataPropertyException) ต้องลบออก</td><td><span class="badge badge-high">สูง</span></td></tr>
+    <tr><td>Property เปลี่ยนชื่อ</td><td><code>spring.http.encoding.*</code>, <code>spring.resources.cache.period</code>, <code>server.max-http-header-size</code>, <code>spring.mvc.throw-exception-if-no-handler-found</code></td><td>ดูหัวข้อ 8 รวมถึงไฟล์ภายนอก <code>/opt/config/application.properties</code> ของ SIT/UAT/PROD ที่ไม่ได้อยู่ใน repo</td><td><span class="badge badge-mid">กลาง</span></td></tr>
+    <tr><td>JDBC driver</td><td><code>mssql-jdbc 8.2.1.jre11</code> และ URL รูปแบบ <code>jdbc:log4jdbc:sqlserver://...</code></td><td>ตั้งแต่ driver 10.x ค่า default ของ <code>encrypt</code> เป็น <code>true</code> ถ้าไม่ปรับ URL จะต่อ DB ไม่ได้</td><td><span class="badge badge-high">สูง</span></td></tr>
+    <tr><td>log4jdbc-log4j2 1.16</td><td>ไม่มีการพัฒนาต่อตั้งแต่ปี 2014 แต่ทุก JDBC URL ผูกกับมัน</td><td>ทดสอบแล้วใช้ได้บน Java 21/25 ยกเว้น <code>executeLarge*</code> (backend ไม่ได้ใช้)</td><td><span class="badge badge-low">ต่ำ</span></td></tr>
+    <tr><td><code>ApplicationInitializer</code></td><td>implements <code>WebApplicationInitializer</code> สร้าง DispatcherServlet ของตัวเอง และ <code>spring-boot-starter-tomcat</code> เป็น scope <code>provided</code></td><td>ในโหมด <code>java -jar</code> (embedded) Spring Boot ไม่เรียก class นี้ ไม่มีการ deploy แบบ WAR ให้ลบออกและเลิก scope <code>provided</code></td><td><span class="badge badge-low">ต่ำ</span></td></tr>
+    <tr><td>MyBatis XML reloader</td><td><code>MybatisXmlMapperAutoReLoaderFactoryBean</code> (dev profile) ไม่มีการใช้งาน</td><td>ไม่มีการใช้งาน feature นี้ ให้ลบออกใน Phase 1</td><td><span class="badge badge-low">ต่ำ</span></td></tr>
+    <tr><td>Unit test</td><td>มี Unit test 2 ไฟล์</td><td>ใช้ E2E (Playwright) และการทดสอบด้วยมือเป็น gate หลัก (หัวข้อ 10)</td><td><span class="badge badge-mid">กลาง</span></td></tr>
+    <tr><td>Library เก่า</td><td>POI 3.17, commons-io 1.3.2 (groupId ผิด), guava 28, httpclient 4.5, joda-time, jaxb 2.3</td><td>อัปเกรดตามตารางในหัวข้อ 7 ส่วน POI ลบออกเพราะไม่มีที่ใช้</td><td><span class="badge badge-mid">กลาง</span></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s5">5. เรื่องที่ใหญ่ที่สุด: เลิกใช้ spring-security-oauth2 (legacy)</h2>
+<h3>5.1 Contract ที่ต้องรักษาไว้</h3>
+<table>
+    <tr><th>ผู้เรียก</th><th>การเรียก</th><th>สิ่งที่ต้องคงเดิม</th></tr>
+    <tr><td>หน้าเว็บ admin (<code>auth.service.ts</code>)</td><td><code>POST /consent-backend/consent-service/v1/oauth/token</code>, header <code>Authorization: Basic base64(client:secret)</code>, body <code>username, password, grant_type=password</code></td><td>JSON response (<code>access_token</code>, <code>token_type</code>, <code>refresh_token</code>, <code>expires_in</code>, <code>scope</code>, <code>jti</code>, <code>profile</code>) และ JWT claims ที่ frontend decode</td></tr>
+    <tr><td>API ภายนอก (<code>/consent-service/**</code>, role EXTERNAL)</td><td>endpoint เดียวกัน ใช้ <code>grant_type=client_credentials</code> (ตาม E2E helper) ส่ง client credential ได้ทั้งแบบ Basic header และแบบ form (<code>allowFormAuthenticationForClients</code>)</td><td>URL, รูปแบบ request, JSON response และ <code>Authorization: Bearer</code> ของ API ถัดไป</td></tr>
+    <tr><td>Backend เอง</td><td><code>BaseController</code>, <code>JLOPermissionEvaluator</code></td><td>claim <code>profile</code> (buId, roleCode, entityList, menuRespList ฯลฯ), <code>user_name</code>, <code>authorities</code>, <code>client_id</code></td></tr>
+    <tr><td>ฐานข้อมูล</td><td>ตาราง <code>OAUTH_CLIENT_DETAILS</code></td><td>ใช้ตารางเดิม ไม่เปลี่ยน schema</td></tr>
+</table>
+<h3>5.2 วิธีออก token</h3>
+<p>ใช้ <strong>token endpoint ที่เขียนเอง + Resource Server มาตรฐาน</strong></p>
+<ul>
+    <li>Controller/filter ที่ <code>/consent-service/v1/oauth/token</code> รองรับ <code>password</code>, <code>client_credentials</code> และ <code>refresh_token</code> (ถ้ามีผู้ใช้)</li>
+    <li>ตรวจ client จาก <code>OAUTH_CLIENT_DETAILS</code> ผ่าน MyBatis และตรวจ user ผ่าน <code>IAMAuthenticationProvider</code> เดิม</li>
+    <li>ออก JWT ด้วย <code>NimbusJwtEncoder</code> (spring-security-oauth2-jose) โดยใช้ claim และ JSON response แบบเดิม</li>
+    <li>ฝั่งรับใช้ <code>spring-boot-starter-oauth2-resource-server</code> + <code>NimbusJwtDecoder</code> + <code>JwtAuthenticationConverter</code> (map claim <code>authorities</code> ตรงๆ ไม่เติม prefix)</li>
+    <li>ข้อดี: ควบคุม contract ได้ 100% เขียนครั้งเดียวใช้ได้ทั้ง Spring Boot 2.7, 3.5 และ 4.x โค้ดน้อย (ประมาณ 5–8 class)</li>
+    <li>สิ่งที่ต้องดูแล: โค้ดออก token เป็นของเราเอง จึงต้องเขียน test ให้ครอบคลุม</li>
+</ul>
+<h3>5.3 งานย่อย</h3>
+<ol>
+    <li>เขียน <code>TokenController</code>/<code>TokenService</code> (grant: password, client_credentials, refresh_token)</li>
+    <li>เขียน <code>ClientDetailsRepository</code> อ่าน <code>OAUTH_CLIENT_DETAILS</code> และ <code>ClientAuthenticator</code> รองรับทั้ง Basic และ form</li>
+    <li>ใช้ <code>JwtEncoder</code>/<code>JwtDecoder</code> (HS256, key ใหม่ยาวอย่างน้อย 256 bit เก็บใน config แยกตาม environment เพราะ key hard-code เดิมยาวแค่ 3 ตัวอักษร ซึ่ง Nimbus ไม่ยอมรับสำหรับ HS256) และคง <code>CustomTokenEnhancer</code> logic ไว้เป็น claim <code>profile</code></li>
+    <li>สร้าง <code>SecurityFilterChain</code> ที่ใช้ rule เดิม (ping, commu/save, profile_image เป็น permitAll, <code>/consent-service/**</code> ต้องมี EXTERNAL, <code>/api/**</code> ต้องมี ADMIN) และต้องเก็บ <code>"/consent-service/v1/oauth/token"</code> ให้เป็น permitAll</li>
+    <li>เขียน <code>TokenProfileUtil.getProfile()</code> แล้วแก้ <code>BaseController</code> และ <code>JLOPermissionEvaluator</code> ให้เรียก helper นี้แทนการ cast <code>OAuth2AuthenticationDetails</code> และลบ import/comment ที่เหลือใน <code>CommonUtil</code></li>
+    <li>เปลี่ยน <code>MethodSecurityConfig</code> เป็น <code>@EnableMethodSecurity</code> + bean <code>MethodSecurityExpressionHandler</code> ที่มี <code>JLOPermissionEvaluator</code></li>
+    <li>ทดสอบเทียบ JSON response และ JWT claims ระหว่างระบบเก่ากับใหม่ (golden test)</li>
+    <li><strong>Resource id (<code>aud</code>):</strong> ของเดิมตรวจ resource id <code>consent-resource</code> ให้ใส่ claim <code>aud</code> เดิมตอนออก token และเพิ่ม <code>JwtValidators</code> ที่ตรวจ <code>aud</code> ใน <code>JwtDecoder</code></li>
+    <li><strong><code>stateless(false)</code>:</strong> ของเดิมยอมให้ใช้ HTTP session ร่วมกับ token ระบบใหม่ควรเป็น <code>SessionCreationPolicy.STATELESS</code> แต่ต้องตรวจก่อนว่าไม่มีโค้ดใช้ <code>HttpSession</code> (พบการอ้างถึง 1 จุด)</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s6">6. รายละเอียดแต่ละ Phase</h2>
+<h3 id="p0">Phase 0 – เตรียมความพร้อม</h3>
+<ul class="checklist">
+    <li class="done">สร้าง branch <code>upgrade/boot-2.7</code> จาก master และ tag baseline ไว้<span class="progress-note"><span class="badge badge-done">เสร็จ</span> 14 ธ.ค. 2026: ตัดสินใจทำบน branch <code>CR-Modernization</code> เดิมของทั้ง 2 repo แทน <code>upgrade/boot-2.7</code> (เพราะ master ของ backend ยังไม่มี CR-YourData ที่ E2E ทดสอบอยู่) และสร้าง tag <code>backend-boot21-j11-baseline</code> ที่ commit <code>e286685</code> ของ backend (ยังไม่ push)</span></li>
+    <li class="done">เก็บผล baseline: run Playwright E2E ทั้ง 5 suite ที่มีอยู่, บันทึก JSON response ของ API หลัก และ token response/claims จริง (ทั้ง password และ client_credentials) ไว้เป็น golden file (ดูหัวข้อ 10.2)<span class="progress-note"><span class="badge badge-done">เสร็จ</span> 14 ธ.ค. 2026: บันทึก golden file ครบ 23 กรณีใน <code>e2e/golden/</code> (token password / refresh / client_credentials, 401/403, API ภายนอกและ API ของหน้าจอ) บน backend tag <code>backend-boot21-j11-baseline</code> ด้วย <code>E2E_USER</code> = <code>__admin__aycap_gcs_kcc_kgib_kgs_klab_tcs_tgib_tlab</code> และ client <code>spwg-pdpa</code> เทียบซ้ำ 2 รอบหลังบันทึก และอีก 1 รอบหลังรัน E2E ครบ ผลตรงกันทั้ง 23 กรณี ตรวจแล้วไม่มี token, secret หรือข้อมูลส่วนบุคคล รัน E2E baseline ครบ 6 suite (5 suite เดิม และ consent-master): consent-master 23/1/1, consent-profile-your-data 39/3/0, api-consent-profile-save 35/3/0, api-consent-profile-withdraw 33/3/0, api-consent-data-provider-save 42/1/1, api-consent-data-provider-query 41/3/1 (ผ่าน/ไม่ผ่าน/ข้าม) เก็บสถานะรายกรณีไว้ที่ <code>e2e/baseline/phase0/</code> ใช้เทียบ regression ตั้งแต่ Phase 1 กรณีที่ไม่ผ่านเป็น defect เดิม 9 กรณี และข้อมูล codebook ใน DB local ไม่ตรงกับ sql_scripts 5 กรณี (ไม่ใช่ปัญหาจาก code) commit แล้วที่ <code>05858c8</code> ของ aycap-consent-admin (ยังไม่ push)</span></li>
+    <li class="partial">เพิ่ม regression ให้ทุกหน้าจอหลัก ด้วยการทำ Playwright E2E<span class="progress-note"><span class="badge badge-progress">บางส่วน</span> 14 ธ.ค. 2026: ขยายขอบเขตจาก consent-master อย่างเดียวเป็นทุกหน้าจอหลักตามที่ผู้ใช้สั่ง หน้าจอหลักคือหน้าจอที่อยู่ใน <code>TB_MENU</code> (active) 14 หน้าจอ และหน้า Change Password รวม 15 หน้าจอ ตามตารางด้านล่าง เสร็จแล้ว 4 หน้าจอ (consent-master, consent-profile-your-data, consent-profile และ consent-group) อีก 11 หน้าจอยังไม่เริ่ม (จะทำทีละหน้าจอบน backend baseline และเก็บ snapshot ไว้ที่ <code>e2e/baseline/phase0/</code> หลังรันแต่ละหน้าจอ) สิทธิ์ของ <code>E2E_USER</code> (role ADMIN) ใน DB local: <code>RX</code> (อ่านและเขียน) 11 หน้าจอ, <code>N</code> 3 หน้าจอ. consent-profile (14 ธ.ค. 2026): <code>e2e/tests/consent-profile.spec.ts</code> 23 เคส ผ่าน 20 ไม่ผ่าน 2 ข้าม 1 ผลรายเคสเหมือนกัน 2 รอบติดกัน ไม่เขียนข้อมูลใน DB และหลังเพิ่ม suite นี้ golden-contract ยังผ่าน 23/23. เคสที่ไม่ผ่านเป็น defect ที่มีอยู่แล้วบน baseline: TC-10 (frontend: ช่องวันที่ทั้ง 4 ช่องเรียก <code>onDateFromChange</code> การเลือก Action Start Date จึงเปลี่ยน Profile Create To) และ TC-23 (backend: <code>${sortDirection}</code> ใน <code>consent-profile-mapper.xml</code> ไม่มี whitelist และ <code>ConsentProfileController.search</code> ส่งข้อความ SQL ทั้งคำสั่งกลับใน message). consent-group (14 ธ.ค. 2026): <code>e2e/tests/consent-group.spec.ts</code> 33 เคส ผ่าน 30 ไม่ผ่าน 3 ผลรายเคสเหมือนกัน 2 รอบติดกัน และหลังเพิ่ม suite นี้ golden-contract ยังผ่าน 23/23. suite นี้เขียนข้อมูล: สร้างกลุ่มของตัวเอง 1 กลุ่มต่อรอบ (entity KGIB, product NF, <code>E2E_CG_&lt;เวลา&gt;</code>) แล้วแก้ไขกลุ่มนั้น backend ไม่มี API ลบ consent group จึงเหลือ 1 แถวใน <code>CONSENT_GROUP</code> และ 3 แถวใน <code>CONSENT_GROUP_ITEM</code> ต่อรอบ (ตอนนี้ 3 กลุ่ม) suite พิมพ์ cleanup SQL ไว้แต่ไม่ได้รัน ตรวจแล้วว่ากลุ่มเดิมใน DB ไม่เปลี่ยนเลย. เคสที่ไม่ผ่านเป็น defect ที่มีอยู่แล้วบน baseline: TC-16 (backend: <code>${sortDirection}</code> ใน <code>consent-group-mapper.xml</code> ไม่มี whitelist), TC-25 (frontend: เปลี่ยน Entity ตอนสร้างกลุ่มแล้ว consent ของ entity เดิมยังค้างใน Selected Consent) และ TC-28 (backend: Application Version ซ้ำกับกลุ่มหนึ่งและ Template ID ซ้ำกับอีกกลุ่มหนึ่ง ได้ 'CCM Internal server error' แทนข้อความแจ้งว่าซ้ำ)</span>
+    <table>
+        <tr><th>#</th><th>หน้าจอ</th><th>Route</th><th>ส่วนของ backend ที่ครอบคลุม</th><th>สิทธิ์ของ E2E_USER (ADMIN)</th><th>E2E (ผ่าน/ไม่ผ่าน/ข้าม)</th><th>Baseline snapshot</th></tr>
+        <tr><td>1</td><td>Consent Master</td><td><code>/management/consent-master</code></td><td>ค้นหา consent master, รายละเอียด, revision, PageHelper paging/sort, entityList ของ token</td><td>RX</td><td><span class="badge badge-done">เสร็จ</span> 23/1/1</td><td>มี</td></tr>
+        <tr><td>2</td><td>Consent Profile (Your Data)</td><td><code>/management/consent-profile-your-data</code></td><td>ค้นหา profile และ data provider, permission ของ menu</td><td>RX</td><td><span class="badge badge-done">เสร็จ</span> 39/3/0</td><td>มี</td></tr>
+        <tr><td>3</td><td>Consent Profile</td><td><code>/management/consent-profile</code></td><td>ค้นหา profile ของ CARD (customer key, account, consent type, channel, ช่วงวันที่, sort), detail, consent action, history, dialog consent master; ค้นหา INSURANCE ทดสอบเฉพาะ validation ฝั่ง frontend เพราะ backend เรียก hashing API ภายนอก (ข้าม TC-22)</td><td>RX</td><td><span class="badge badge-done">เสร็จ</span> 20/2/1</td><td>มี</td></tr>
+        <tr><td>4</td><td>Consent Group</td><td><code>/management/consent-group</code></td><td>ค้นหา (8 เงื่อนไข, paging, sort), ดูรายละเอียด, สร้างและแก้ไขกลุ่มพร้อม item และ version ของ consent master, duplicate check, validation ฝั่ง frontend; ไม่มีเคสลบเพราะ backend ไม่มี API ลบ</td><td>RX</td><td><span class="badge badge-done">เสร็จ</span> 30/3/0</td><td>มี</td></tr>
+        <tr><td>5</td><td>Cross Selling Company</td><td><code>/management/consent-company</code></td><td>ค้นหา insurer และ consent master</td><td>RX</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+        <tr><td>6</td><td>Reconsent</td><td><code>/management/consent-reconsent</code></td><td>ค้นหาและบันทึก reconsent, ตรวจช่วงเวลาซ้ำ</td><td>RX</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+        <tr><td>7</td><td>Smart Link</td><td><code>/management/smartlink</code></td><td>generate smart link, system code list</td><td>N (ต้องใช้ mock user role อื่น เช่น PDPAADMIN)</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+        <tr><td>8</td><td>User</td><td><code>/system/user</code></td><td>CRUD user, user entity, BaseController</td><td>RX</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+        <tr><td>9</td><td>Role</td><td><code>/system/role</code></td><td>CRUD role และ <code>TB_RESPONSIBILITIES</code> (สิทธิ์ใน token)</td><td>RX</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+        <tr><td>10</td><td>Menu</td><td><code>/system/menu</code></td><td>CRUD menu และ <code>API_PATH</code> ที่ <code>JLOPermissionEvaluator</code> ใช้ตรวจสิทธิ์</td><td>RX</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+        <tr><td>11</td><td>Codebook</td><td><code>/system/codebook</code></td><td>CRUD codebook, ORDER BY แบบ dynamic</td><td>RX</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+        <tr><td>12</td><td>Position</td><td><code>/system/position</code></td><td>CRUD position</td><td>RX</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+        <tr><td>13</td><td>Internationalization</td><td><code>/system/i18n</code></td><td>CRUD ข้อความแปล</td><td>N (ต้องใช้ mock user role อื่น เช่น TESTINSURE)</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+        <tr><td>14</td><td>Business Unit</td><td><code>/system/business-unit</code></td><td>CRUD business unit</td><td>N (ต้องใช้ mock user role อื่น เช่น TESTINSURE)</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+        <tr><td>15</td><td>Change Password</td><td><code>/change-password</code></td><td><code>/api/profile/changePassword</code>, <code>checkLoginType</code></td><td>ทุก user ที่ login</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>-</td></tr>
+    </table>
+    <span class="progress-note">หน้าที่ไม่นับเป็นหน้าจอหลัก: Login (ทุก suite ของหน้าจอ login ผ่านหน้านี้ และ golden file <code>token-password</code> ครอบคลุม token แล้ว), Dashboard และ Home (ไม่เรียก backend), Landing page <code>/landing-page/:commuTranId</code> (เรียก <code>/api/landing-page/getCommuTransactionById</code> ซึ่งไม่มีใน backend แล้ว), Consent Preview (เป็น dialog ภายในหน้าจออื่น)</span></li>
+    <li class="partial">Query <code>OAUTH_CLIENT_DETAILS</code> ทุก env (หัวข้อ 5.1) และรวบรวมรายชื่อระบบภายนอกที่เรียก <code>/consent-service/**</code><span class="progress-note"><span class="badge badge-progress">บางส่วน</span> DB local มี 18 client: <code>password</code> 2 ตัว (locus, test) และ <code>client_credentials</code> 16 ตัว (role EXTERNAL) ต้องขอผลของ SIT/UAT/PROD และรายชื่อระบบภายนอกจากลูกค้า</span></li>
+    <li>ขอสำเนา <code>/opt/config/application.properties</code> ของ SIT/UAT/PROD (ลบรหัสผ่านออก) เพื่อตรวจ property ที่ต้องเปลี่ยนชื่อ<span class="progress-note"><span class="badge badge-pending">รอลูกค้า / infra</span></span></li>
+    <li class="done">ตรวจแล้วไม่มีการ deploy แบบ WAR ลง Tomcat ภายนอก จึงลบ <code>ApplicationInitializer</code> และ scope <code>provided</code> ของ <code>spring-boot-starter-tomcat</code> ได้ (ลบใน Phase 1 ข้อ 10)<span class="progress-note"><span class="badge badge-done">เสร็จ</span> packaging เป็น jar และ Dockerfile ทั้ง 2 ไฟล์รันด้วย <code>java -jar</code></span></li>
+    <li class="done">ติดตั้ง JDK 25 บนเครื่อง developer และตั้ง Maven toolchains<span class="progress-note"><span class="badge badge-done">เสร็จ</span> Temurin 25.0.5.1+2 และ <code>~/.m2/toolchains.xml</code> (JDK 11, 21, 25) บนเครื่อง WSL นี้ developer คนอื่นต้องตั้งเองบนเครื่องตัวเอง</span></li>
+    <li class="done">เพิ่ม OpenRewrite Maven plugin ไว้ใช้รัน recipe แบบ dry-run<span class="progress-note"><span class="badge badge-done">เสร็จ</span> <code>rewrite-maven-plugin</code> 6.46.1 + <code>rewrite-spring</code> 6.37.1 ใน Maven profile <code>rewrite</code>: <code>mvn -Prewrite rewrite:dryRun</code> commit แล้วที่ <code>cafb7e6</code> ของ backend (ยังไม่ push)</span></li>
+</ul>
+<p><strong>Exit criteria:</strong> มี golden file และผล E2E baseline มีข้อมูล grant type ของทุก client</p>
+<p class="progress-note"><strong>สถานะ Exit criteria (14 ธ.ค. 2026):</strong> ยังไม่ผ่าน มี golden file และผล E2E baseline แล้ว (ข้อ 2) แต่ grant type ของ client รู้เฉพาะใน DB local ยังรอ OAUTH_CLIENT_DETAILS ของ SIT/UAT/PROD (ข้อ 4) และ <code>/opt/config/application.properties</code> (ข้อ 5) รายละเอียดอยู่ใน <code>aycap-consent-admin/Spec/Backend-Upgrade/Phase0-Baseline.md</code></p>
+<div class="alert alert-warning">
+    <p><strong>ข้อค้นพบ 14 ธ.ค. 2026:</strong> grant type <code>refresh_token</code> ใช้งานไม่ได้บน baseline (Spring Boot 2.1.5): ขอ token ด้วย refresh_token ได้ HTTP 500 (<code>IllegalStateException: UserDetailsService is required</code>) เพราะ <code>OAuth2AuthorizationServerConfig</code> ไม่ได้ตั้ง userDetailsService ส่วน token แบบ client_credentials ไม่มี refresh_token อยู่แล้ว จึงไม่มี client ใด refresh ได้ในปัจจุบัน หัวข้อ 5.2 และ 5.3 กำหนดให้ token endpoint ใหม่รองรับ refresh_token ใน Phase 1 ต้องตัดสินใจว่าจะคงพฤติกรรมเดิม (ตรงกับ golden file <code>token-refresh</code>) หรือทำให้ใช้งานได้และบันทึกความต่างไว้</p>
+</div>
+<h3 id="p1">Phase 1 – Spring Boot 2.7.18 + เปลี่ยนระบบ Security (Java 11)</h3>
+<ol>
+    <li><strong>อัปเกรด parent</strong> แบบไล่ทีละ minor (2.1 → 2.3 → 2.5 → 2.7.18) อ่าน release notes ของแต่ละ minor และ compile ผ่านทุกขั้น</li>
+    <li>เพิ่ม <code>spring-boot-properties-migrator</code> (scope runtime) ชั่วคราว แล้วแก้ property ตามหัวข้อ 8 และ<strong>ลบ <code>spring.profiles.active</code> ออกจาก application-sit/uat.properties</strong></li>
+    <li>Circular reference ถูกห้ามตั้งแต่ Spring Boot 2.6 ให้แก้ dependency ที่วนกัน (ถ้ามี) และไม่ใช้ <code>spring.main.allow-circular-references</code> แบบถาวร</li>
+    <li>PathPatternParser เป็น default ของ Spring MVC ตั้งแต่ 2.6 ให้ตรวจ mapping ที่ใช้ <code>**</code> กลาง path</li>
+    <li>เปลี่ยน springfox เป็น <code>springdoc-openapi-ui 1.8.x</code> และเปลี่ยน annotation <code>@Api/@ApiOperation</code> เป็น <code>@Tag/@Operation</code> (OpenRewrite มี recipe)</li>
+    <li>เปลี่ยนระบบ Security ตามหัวข้อ 5 และเอา <code>spring-security-oauth2</code> กับ <code>spring-security-jwt</code> ออก</li>
+    <li>อัปเกรด <code>mssql-jdbc</code> เป็น 12.x <code>.jre11</code> และเพิ่ม <code>encrypt=true;trustServerCertificate=true</code> (หรือ import certificate ของ SQL Server ให้ถูกต้อง) ในทุก JDBC URL ทั้งใน repo และในไฟล์ภายนอก</li>
+    <li>อัปเกรด library ที่ไม่ผูกกับ namespace ได้เลย: guava 33.x, pagehelper 5.3.x (อัปเดตแค่ version ของ <code>pagehelper</code> ใช้ <code>PageInterceptor</code> ที่ลงทะเบียนเองใน <code>MyBatisConfiguration</code> ต่อ ไม่เพิ่ม <code>pagehelper-spring-boot-starter</code> เพราะจะได้ interceptor ซ้ำ), shedlock 4.x ล่าสุด และ <code>mybatis-spring-boot-starter</code> 2.3.x</li>
+    <li>ลบ MyBatis XML reloader (package <code>th.co.locus.jlo.jdbc.reloader</code> และ bean <code>configMybatisXmlMapperAutoReloader</code> ใน <code>MyBatisConfiguration</code>) ออก เพราะไม่มีการใช้งาน</li>
+    <li>ลบ <code>ApplicationInitializer</code> และ scope <code>provided</code> ของ <code>spring-boot-starter-tomcat</code> (หัวข้อ 4)</li>
+    <li>ลบ method <code>FileUtil.readExcelDataByFilePath</code> และ dependency <code>poi-ooxml</code> ออก เพราะไม่มีการใช้งาน (ปิดช่องโหว่ CVE ของ POI 3.x ไปด้วย)</li>
+    <li>เปลี่ยน dependency <code>org.apache.commons:commons-io:1.3.2</code> เป็น <code>commons-io:commons-io</code> 2.x: groupId เดิมเป็น artifact ที่ publish ผิดบน Maven Central (ปี 2007) มีแค่ 1.3.2 และ POM มีแค่ <code>&lt;relocation&gt;</code> ชี้ไป <code>commons-io:commons-io</code> จึงอัปเกรด version ด้วย groupId เดิมไม่ได้ ส่วน 1.3.2 มีช่องโหว่ CVE-2021-29425 (แก้ใน 2.7) โค้ดที่ใช้คือ <code>IOUtils</code> ใน <code>LogRequestResponseFilter</code> และ <code>FileUtils.writeByteArrayToFile</code> ใน <code>FileServiceImpl</code> ซึ่งยังมีใน 2.x และให้ระบุ <code>StandardCharsets.UTF_8</code> ให้ <code>IOUtils.toByteArray(Reader)</code> (แบบไม่ระบุ charset ถูก deprecate และขึ้นกับ default charset ของ JVM)</li>
+</ol>
+<p><strong>Exit criteria:</strong> E2E ผ่านเท่ากับ baseline, token response ตรงกับ golden file (ยกเว้น signature/jti/exp), login ผ่าน IAM/AD ได้, batch ShedLock ทำงานได้ และ Swagger UI เปิดได้</p>
+<h3 id="p2">Phase 2 – Java 21 บน Spring Boot 2.7.18</h3>
+<ol>
+    <li>Spring Boot 2.7.18 ระบุว่ารองรับถึง Java 21 (System Requirements) จึงเปลี่ยนแค่ JDK ไม่เปลี่ยน Spring Boot และยังเป็น javax</li>
+    <li>ตั้ง <code>java.version</code> และ <code>&lt;release&gt;</code> ของ <code>maven-compiler-plugin</code> เป็น <code>21</code> (Lombok 1.18.34 ที่ใช้อยู่รองรับ JDK 21 แล้ว)</li>
+    <li>ตรวจการอ่าน/เขียนไฟล์ที่ไม่ได้ระบุ charset เพราะตั้งแต่ Java 18 default เป็น UTF-8 (JEP 400) ซึ่งกระทบเครื่อง Windows/Eclipse มากที่สุด และตรวจรูปแบบวันที่/เวลาที่แสดงผล (CLDR 42 ใส่ NNBSP ใน pattern ภาษาอังกฤษบางตัว)</li>
+    <li>ทดสอบ log4jdbc, MyBatis, guava และ library เก่าอื่นๆ บน Java 21 และตรวจ warning ตอน start</li>
+    <li>Byte Buddy 1.12.23 ที่ Spring Boot 2.7.18 จัดการเวอร์ชันให้ รองรับถึง Java 20 เท่านั้น ทดสอบแล้ว Mockito แบบ default (subclass) ที่ test ปัจจุบันใช้ยังทำงานได้ แต่ inline mock maker จะ error <code>Java 21 (65) is not supported by the current version of Byte Buddy</code> ให้ override <code>&lt;byte-buddy.version&gt;</code> เป็น 1.14.x ขึ้นไปใน pom (ทดสอบ 1.17.8 แล้วผ่าน) แล้วรัน unit test ที่มีอยู่</li>
+    <li>Docker: build image <code>maven:3.9-eclipse-temurin-21</code>, runtime <code>eclipse-temurin:21.0.x-jre-alpine</code> (ระบุ patch)</li>
+</ol>
+<p><strong>Exit criteria:</strong> E2E ผ่านเท่ากับ Phase 1, ไม่มี warning ใหม่ที่ยังไม่มีคำอธิบาย และใช้ memory/CPU ไม่เกิน baseline</p>
+<h3 id="p3">Phase 3 – Spring Boot 3.5 บน Java 21</h3>
+<ol>
+    <li>ตั้ง parent เป็น <code>3.5.x</code> (ใช้ patch ล่าสุดที่มี) โดย JDK ยังเป็น 21 จาก Phase 2</li>
+    <li>รัน OpenRewrite <code>org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_5</code> (รวม <code>JavaxMigrationToJakarta</code>) แล้ว review diff ทีละไฟล์ โดย <code>javax.validation/servlet/annotation/mail/xml.bind</code> จะเปลี่ยนเป็น <code>jakarta.*</code> และ <code>javax.net.ssl/sql/naming/crypto/xml.parsers</code> คงเดิม</li>
+    <li>JAXB: เปลี่ยนเป็น <code>jakarta.xml.bind-api</code> 4.x + <code>org.glassfish.jaxb:jaxb-runtime</code> และลบ <code>jaxb-core/jaxb-impl/javax.activation</code> (หรือลบทิ้งทั้งหมดถ้า import ที่เหลือ 1 จุดไม่ได้ใช้แล้ว)</li>
+    <li>Spring Security 6: ใช้ <code>authorizeHttpRequests</code> และ <code>requestMatchers</code> ตรวจว่า <code>@PreAuthorize</code> + <code>hasPermission</code> ยังทำงาน</li>
+    <li><strong>Trailing slash:</strong> Spring 6 ไม่ match <code>/path/</code> กับ <code>/path</code> แล้ว ต้องตรวจ URL ที่ frontend และระบบภายนอกเรียก ถ้ามีคนเรียกแบบมี <code>/</code> ท้าย ให้เพิ่ม redirect/filter ชั่วคราว</li>
+    <li>เปลี่ยน <code>RestTemplateConfig.getSuppressPreferListApiRestTemplate()</code> และ <code>ApiCommuController.restTemplateByPassSSL()</code> ไปใช้ HttpClient 5 (<code>httpclient5</code> + <code>PoolingHttpClientConnectionManagerBuilder</code> + <code>ClientTlsStrategyBuilder</code>) โดยย้าย RestTemplate ของ <code>ApiCommuController</code> ไปเป็น bean ใน <code>RestTemplateConfig</code> ใช้ร่วมกับ suppress API, ลบโค้ด HttpClient 4 ที่ comment ไว้ใน <code>InsuranceHashingApiAuthen</code> และเปลี่ยน <code>setConnectTimeout/setReadTimeout(Duration)</code> ของ <code>RestTemplateBuilder</code> เป็น <code>connectTimeout(...)/readTimeout(...)</code></li>
+    <li>Dependency: <code>mybatis-spring-boot-starter 3.0.x</code>, <code>springdoc-openapi-starter-webmvc-ui 2.8.x</code>, shedlock 6.x, pagehelper 6.x (อัปเดตแค่ version ใช้ <code>PageInterceptor</code> ใน <code>MyBatisConfiguration</code> ต่อ ไม่เพิ่ม <code>pagehelper-spring-boot-starter</code>), Lombok ล่าสุด และลบ property <code>maven-jar-plugin.version</code></li>
+    <li>เอา <code>spring-boot-properties-migrator</code> ออกเมื่อไม่มี warning แล้ว</li>
+</ol>
+<p><strong>Exit criteria:</strong> เหมือน Phase 1 บวกกับเรียก API ภายนอก (hashing/suppress) ผ่าน SSL ได้ และส่ง email (FreeMarker template) ได้</p>
+<h3 id="p4">Phase 4 – Java 25 บน Spring Boot 3.5</h3>
+<ol>
+    <li>Spring Boot 3.5.16 ระบุว่ารองรับถึง Java 25 แล้ว (System Requirements) จึงไม่ต้องเปลี่ยน Spring Boot ใน Phase นี้</li>
+    <li>ตั้ง <code>&lt;release&gt;25&lt;/release&gt;</code> และใช้ Lombok 1.18.40 ขึ้นไป (เวอร์ชันที่รองรับ JDK 25)</li>
+    <li>อัปเกรด <code>mssql-jdbc</code> เป็น 13.4 ขึ้นไป <code>.jre11</code> เพราะ Microsoft ระบุว่ารองรับ Java 25 ตั้งแต่ 13.4 (12.10 รองรับถึง Java 23)</li>
+    <li>Annotation processing: ตั้งแต่ JDK 23 ไม่รัน processor อัตโนมัติจาก classpath แต่ pom นี้กำหนด <code>annotationProcessorPaths</code> ไว้แล้ว จึงต้องแค่ตรวจว่า Lombok และ configuration-processor ยังทำงาน</li>
+    <li>ตรวจ warning ตอน start: <code>sun.misc.Unsafe</code> (JEP 471/498) และ JNI จาก library เก่า เช่น guava, log4jdbc ถ้ามี warning ให้อัปเกรด library ตัวนั้น</li>
+    <li>Security Manager ถูกปิดถาวรตั้งแต่ Java 24 (JEP 486) ระบบนี้ไม่ได้ใช้ แต่ต้องตรวจว่าไม่มี JVM option ที่เกี่ยวข้องใน script deploy</li>
+    <li>Docker: <code>maven:3.9-eclipse-temurin-25</code> และ <code>eclipse-temurin:25.0.x-jre-alpine</code> (ระบุ patch) โดยคง <code>-Duser.timezone=Asia/Bangkok</code> และ <code>-XX:MaxRAM</code> ไว้</li>
+    <li>(ทางเลือก หลังทำ load test) เปิด <code>spring.threads.virtual.enabled=true</code> เพราะตั้งแต่ Java 24 virtual thread ไม่ pin เมื่อเจอ <code>synchronized</code> แล้ว (JEP 491) จึงใช้กับ JDBC/MyBatis ได้ปลอดภัยกว่าบน Java 21 แต่ต้องคุม Hikari pool size</li>
+</ol>
+<p><strong>Exit criteria:</strong> E2E ผ่าน ไม่มี warning ใหม่ที่ยังไม่มีคำอธิบาย และใช้ memory/CPU ไม่เกิน baseline</p>
+<h3 id="p5">Phase 5 – Spring Boot 4.x บน Java 25</h3>
+<ol>
+    <li>ตั้ง parent เป็น 4.2.x (ใช้ 4.1.x ถ้า library ใดยังไม่รองรับ 4.2) แล้วรัน OpenRewrite recipe ของ Spring Boot 4 ที่ตรงกับเวอร์ชัน</li>
+    <li><strong>Modular starters:</strong> <code>spring-boot-starter-web</code> → <code>spring-boot-starter-webmvc</code> และ test starter แยกตาม module ระหว่างย้ายใช้ <code>spring-boot-starter-classic</code> ชั่วคราวได้</li>
+    <li><strong>Jackson 3</strong> (groupId <code>tools.jackson</code>, package <code>tools.jackson.databind</code>) โดย annotation ยังเป็น <code>com.fasterxml.jackson.annotation</code> ต้องแก้ <code>ObjectMapper</code> ใน <code>JLOPermissionEvaluator</code> และจุดอื่นๆ ตรวจว่า <code>spring.jackson.date-format=dd/MM/yyyy HH:mm:ss</code> และ time-zone ยังมีผลกับ output, ลำดับ field ใน JSON (default ของ Jackson 3 ต่างจากเดิม) และการ serialize วันที่ ถ้าเสี่ยงเกินไป ให้ใช้ module Jackson 2 compatibility ไปก่อน</li>
+    <li><strong>Spring Security 7:</strong> ใช้ lambda DSL อย่างเดียว (<code>.and()</code> ถูกลบ) และ <code>AntPathRequestMatcher</code> ถูกแทนด้วย <code>PathPatternRequestMatcher</code></li>
+    <li><strong>Spring Framework 7:</strong> <code>RestTemplateBuilder</code> ย้ายไป module <code>spring-boot-restclient</code> พิจารณาเปลี่ยนเป็น <code>RestClient</code> และระวัง <code>HttpHeaders</code> ที่ไม่ใช่ <code>MultiValueMap</code> แล้ว</li>
+    <li>Dependency: <code>mybatis-spring-boot-starter 4.0.x</code>, <code>springdoc-openapi 3.0.x</code>, shedlock 7.x, pagehelper ล่าสุด (อัปเดตแค่ version ใช้ <code>PageInterceptor</code> ใน <code>MyBatisConfiguration</code> ต่อ ไม่เพิ่ม <code>pagehelper-spring-boot-starter</code>)</li>
+    <li>Test: <code>@MockBean</code> ถูกลบ เปลี่ยนเป็น <code>@MockitoBean</code> (มี test น้อย งานจึงไม่มาก)</li>
+</ol>
+<p><strong>Exit criteria:</strong> E2E ผ่าน, JSON response ของ API ภายนอกตรงกับ golden file (รวมถึงรูปแบบวันที่) และ Swagger/OpenAPI เปิดได้</p>
+
+<!-- ============================================================ -->
+<h2 id="s7">7. ตาราง Dependency: ปัจจุบัน → Spring Boot 3.5 → Spring Boot 4.x</h2>
+<p>ใช้เลขเวอร์ชันเป็นแนวทางเท่านั้น ตอนเริ่มแต่ละ Phase ให้ตรวจเวอร์ชันล่าสุดกับ Maven Central และหน้าตาราง compatibility ของแต่ละ library ถ้า Spring Boot จัดการเวอร์ชันของ library นั้นให้ (managed) ให้ลบ <code>&lt;version&gt;</code> ออกจาก pom</p>
+<table>
+    <tr><th>Library</th><th>ปัจจุบัน</th><th>Phase 3–4 (Spring Boot 3.5)</th><th>Phase 5 (Spring Boot 4.x)</th><th>หมายเหตุ</th></tr>
+    <tr><td>spring-security-oauth2 / spring-security-jwt</td><td>2.3.6 / 1.0.10</td><td colspan="2">ลบออก (ตั้งแต่ Phase 1) แล้วใช้ <code>spring-boot-starter-oauth2-resource-server</code> แทน</td><td>หัวข้อ 5</td></tr>
+    <tr><td>mybatis-spring-boot-starter</td><td>2.1.0</td><td>3.0.x</td><td>4.0.x</td><td>3.0 สำหรับ Spring Boot 3.2–3.5 และ 4.0 สำหรับ Spring Boot 4</td></tr>
+    <tr><td>pagehelper</td><td>5.1.10</td><td>6.x</td><td>6.x ล่าสุด</td><td>อัปเดตแค่ version ของ <code>pagehelper</code></td></tr>
+    <tr><td>springfox-swagger2/ui</td><td>2.9.2</td><td>springdoc-openapi-starter-webmvc-ui 2.8.x</td><td>springdoc-openapi 3.0.x</td><td>Phase 1 ใช้ springdoc-openapi-ui 1.8.x</td></tr>
+    <tr><td>shedlock-spring / provider-jdbc-template</td><td>4.8.0</td><td>6.x</td><td>7.x</td><td>ตาราง shedlock เดิมใช้ต่อได้</td></tr>
+    <tr><td>mssql-jdbc</td><td>8.2.1.jre11</td><td>12.x .jre11 (ตั้งแต่ Phase 1) / 13.4+ .jre11 (Phase 4)</td><td>13.4+ .jre11</td><td>เปลี่ยน <code>encrypt</code> ใน URL และ Java 25 ต้องใช้ 13.4 ขึ้นไป</td></tr>
+    <tr><td>log4jdbc-log4j2-jdbc4.1</td><td>1.16</td><td>1.16</td><td>1.16</td><td>ไม่มีการพัฒนาต่อแล้ว</td></tr>
+    <tr><td>poi-ooxml</td><td>3.17</td><td>ลบออก (Phase 1)</td><td>ลบออก</td><td>ไม่มีที่เรียกใช้ (มีแค่ <code>FileUtil.readExcelDataByFilePath</code>) จึงลบ method และ dependency ออกใน Phase 1 ซึ่งปิดช่องโหว่ CVE ของ 3.x ไปด้วย</td></tr>
+    <tr><td>commons-io</td><td>org.apache.commons:commons-io 1.3.2</td><td>commons-io:commons-io 2.x</td><td>2.x</td><td>groupId เดิม <code>org.apache.commons</code> ผิด: เป็น artifact ที่ publish ผิด มีแค่ 1.3.2 และ relocate ไป <code>commons-io:commons-io</code> จึงต้องเปลี่ยน groupId (Phase 1) ส่วน 1.3.2 มีช่องโหว่ CVE-2021-29425 (แก้ใน 2.7)</td></tr>
+    <tr><td>httpclient</td><td>4.5</td><td>httpclient5 (managed)</td><td>httpclient5</td><td>ใช้ใน <code>RestTemplateConfig</code> (suppress API) และ <code>ApiCommuController.restTemplateByPassSSL()</code> ต้องเขียนใหม่ด้วย HttpClient 5 (Phase 3 ข้อ 6)</td></tr>
+    <tr><td>jaxb-api / core / impl, javax.activation</td><td>2.3.x</td><td>jakarta.xml.bind-api 4 + jaxb-runtime 4</td><td>เหมือนเดิม</td><td></td></tr>
+    <tr><td>lombok</td><td>1.18.34</td><td>1.18.40+ (managed)</td><td>managed</td><td>JDK 25 ต้องใช้ 1.18.40 ขึ้นไป</td></tr>
+    <tr><td>guava</td><td>28.0-jre</td><td>33.x-jre</td><td>33.x-jre</td><td></td></tr>
+    <tr><td>joda-time</td><td>2.10.8</td><td>2.13.x+</td><td>2.13.x+</td><td>Joda-Time แนะนำให้ย้ายไป <code>java.time</code> และ Spring 6 ตัดส่วนที่รองรับ Joda ออกแล้ว พิจารณาเปลี่ยนเป็นเทียบ <code>LocalDate</code> (แปลงด้วย <code>ZoneId.systemDefault()</code>) แล้วลบ dependency</td></tr>
+    <tr><td>streamex</td><td>0.7.3</td><td>0.8.x</td><td>0.8.x</td><td></td></tr>
+    <tr><td>owasp-java-html-sanitizer</td><td>20200713.1</td><td>ล่าสุด</td><td>ล่าสุด</td><td>ตรวจว่าไม่ดึง guava เวอร์ชันชนกัน</td></tr>
+    <tr><td>spring-boot-starter-tomcat (provided)</td><td>Provided</td><td colspan="2">ลบ scope <code>provided</code></td><td>หัวข้อ 4</td></tr>
+    <tr><td>spring-boot-starter-web</td><td>-</td><td>เหมือนเดิม</td><td>spring-boot-starter-webmvc</td><td>Spring Boot 4 modular</td></tr>
+    <tr><td>Jackson</td><td>2.9 (managed)</td><td>2.19.x (managed)</td><td>3.x (tools.jackson)</td><td>Phase 5 ข้อ 3</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s8">8. การเปลี่ยนชื่อ Property</h2>
+<table>
+    <tr><th>Property เดิม</th><th>Property ใหม่</th><th>เปลี่ยนตั้งแต่</th></tr>
+    <tr><td><code>spring.http.encoding.charset</code> / <code>.enabled</code></td><td><code>server.servlet.encoding.charset</code> / <code>.enabled</code></td><td>Spring Boot 2.3</td></tr>
+    <tr><td><code>spring.resources.cache.period</code></td><td><code>spring.web.resources.cache.period</code></td><td>Spring Boot 2.4</td></tr>
+    <tr><td><code>spring.profiles.active</code> ใน <code>application-sit/uat.properties</code></td><td>ลบออก (กำหนดตอน build/run แทน)</td><td>Spring Boot 2.4 (start ไม่ขึ้นถ้าไม่ลบ)</td></tr>
+    <tr><td><code>server.max-http-header-size</code></td><td><code>server.max-http-request-header-size</code></td><td>Spring Boot 3.0</td></tr>
+    <tr><td><code>spring.mvc.throw-exception-if-no-handler-found</code></td><td>ลบออก (เป็นพฤติกรรม default แล้ว)</td><td>Spring Boot 3.2</td></tr>
+    <tr><td><code>spring.datasource.jdbc-url</code> (ทุก env)</td><td>เพิ่ม <code>encrypt=...;trustServerCertificate=...</code></td><td>mssql-jdbc 10.x</td></tr>
+    <tr><td>JWT signing key (hard-code)</td><td>property ใหม่ เช่น <code>oauth.jwt.signing-key</code> (เก็บค่าเป็น secret)</td><td>Phase 1</td></tr>
+</table>
+<div class="alert alert-warning">
+    <p>ต้องแก้ทั้ง <code>src/main/resources/application*.properties</code> และไฟล์ภายนอก <code>/opt/config/application.properties</code> บน server SIT/UAT/PROD</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9">9. Build, Docker และเครื่องมือพัฒนา</h2>
+<table>
+    <tr><th>รายการ</th><th>Phase 2–3 (Java 21)</th><th>Phase 4–5 (Java 25)</th></tr>
+    <tr><td><code>Dockerfile</code> (build stage)</td><td><code>maven:3.9-eclipse-temurin-21</code></td><td><code>maven:3.9-eclipse-temurin-25</code></td></tr>
+    <tr><td><code>Dockerfile</code> (runtime)</td><td><code>eclipse-temurin:21.0.x-jre-alpine</code> (ระบุ patch)</td><td><code>eclipse-temurin:25.0.x-jre-alpine</code></td></tr>
+    <tr><td>Maven wrapper (<code>mvnw</code>)</td><td colspan="2">อัปเดตเป็น Maven 3.9.x</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s10">10. การทดสอบ (Regression Gate) และ Rollback</h2>
+<h3>10.1 Regression gate ที่ใช้ทุก Phase</h3>
+<table>
+    <tr><th>ชุดทดสอบ</th><th>ครอบคลุม</th></tr>
+    <tr><td colspan="2"><strong>ที่มีอยู่แล้ว (5 suite ใน <code>e2e/tests</code>)</strong></td></tr>
+    <tr><td>Playwright E2E <code>e2e/tests/consent-profile-your-data.spec.ts</code></td><td>login ด้วย password grant, หน้าจอ Consent Profile (Your Data), permission ของ menu</td></tr>
+    <tr><td><code>api-consent-profile-save</code>, <code>api-consent-profile-withdraw</code>, <code>api-consent-data-provider-save</code>, <code>api-consent-data-provider-query</code></td><td>client_credentials token, API ภายนอก <code>/consent-service/v1/**</code>, validation และ error code</td></tr>
+    <tr><td colspan="2"><strong>ต้องสร้างเพิ่มใน Phase 0</strong></td></tr>
+    <tr><td>E2E หน้าจออื่น (consent-master, codebook, user ฯลฯ) ซึ่ง<strong>ยังไม่มี</strong> ให้สร้างด้วย Playwright หรือใช้ checklist ทดสอบด้วยมือ</td><td>CRUD, MyBatis + PageHelper (paging/sort), BaseController (buId/entityList)</td></tr>
+    <tr><td>Manual test</td><td>login AD/IAM จริง, batch ที่ใช้ ShedLock (เช่น EXPORT_CM_ACCOUNT_DATA_PROVIDER), ส่ง email (FreeMarker), SMS/commu save, hashing API, upload file, Swagger UI, actuator</td></tr>
+    <tr><td>Golden file</td><td>เทียบ JSON response และ JWT claims กับ baseline ของ Phase 0</td></tr>
+</table>
+<h3>10.2 Golden file</h3>
+<p>Golden file คือไฟล์ที่บันทึกผลลัพธ์ที่ถูกต้องของระบบเดิมไว้เป็นต้นแบบ หลังแก้โค้ดแต่ละ Phase ให้เอาผลลัพธ์ใหม่มาเทียบกับไฟล์นี้ ถ้าตรงกันแปลว่าพฤติกรรมไม่เปลี่ยน ถ้าไม่ตรงต้องตรวจว่าเป็นความต่างที่ยอมรับได้หรือเป็นบั๊ก (บางที่เรียก snapshot test หรือ approval test)</p>
+<ul>
+    <li><strong>สิ่งที่เก็บ (Phase 0): </strong>เรียก backend เดิม (Spring Boot 2.1.5) แล้วบันทึก JSON response ของ API หลัก โดยเฉพาะ API ภายนอก <code>/consent-service/v1/**</code> และ token response กับ JWT claims จริง ทั้งแบบ <code>password</code> (login หน้าเว็บ) และ <code>client_credentials</code> (ระบบภายนอก)</li>
+    <li><strong>สิ่งที่เทียบ: </strong>ทุก Phase เป็นส่วนหนึ่งของ regression gate จุดสำคัญคือ Phase 1 (token response ต้องตรง ยกเว้น signature, <code>jti</code> และ <code>exp</code>) และ Phase 5 (JSON ของ API ภายนอกต้องตรง รวมถึงรูปแบบวันที่ หลังเปลี่ยนเป็น Jackson 3)</li>
+    <li><strong>วิธีเทียบ: </strong>เก็บเป็นไฟล์ JSON ต่อ 1 API หรือ 1 กรณี แล้วเทียบด้วย script (เช่น <code>jq</code> + <code>diff</code> หรือ test ใน Playwright) โดยตัด field ที่เปลี่ยนทุกครั้งออกก่อน เช่น เวลา, id ที่สร้างใหม่, <code>jti</code>/<code>exp</code></li>
+</ul>
+<h3>10.3 Rollback</h3>
+<ul>
+    <li>ไม่มีการเปลี่ยน Database schema ในทุก Phase จึง rollback ได้ด้วยการ deploy Docker image tag เดิมคืน พร้อมไฟล์ <code>application.properties</code> ภายนอกชุดเดิม (เก็บสำเนาไว้ก่อน deploy ทุกครั้ง)</li>
+    <li>ติด tag git และ image ทุก Phase เช่น <code>backend-boot27-j11</code>, <code>backend-boot27-j21</code>, <code>backend-boot35-j21</code>, <code>backend-boot35-j25</code> และ <code>backend-boot4-j25</code></li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s11">11. ประมาณการ Man-day</h2>
+<p>เป็นการประมาณเบื้องต้นสำหรับ developer 1 คนที่รู้จักระบบ ยังไม่รวมเวลารอรอบ UAT ของลูกค้า</p>
+<table>
+    <tr><th>Phase</th><th>งานหลัก</th><th class="num">Dev</th><th class="num">ทดสอบ / แก้ไข</th><th class="num">รวม</th></tr>
+    <tr><td>0</td><td>Baseline, golden file, สำรวจ env/client, สร้าง E2E หน้าจอหลักเพิ่ม</td><td class="num">3–5</td><td class="num">1</td><td class="num">4–6</td></tr>
+    <tr><td>1</td><td>Spring Boot 2.7, Security/token ใหม่, springdoc, mssql-jdbc, library</td><td class="num">7–9</td><td class="num">3–4</td><td class="num">10–13</td></tr>
+    <tr><td>2</td><td>Java 21 บน Spring Boot 2.7, Docker</td><td class="num">1–2</td><td class="num">1–2</td><td class="num">2–4</td></tr>
+    <tr><td>3</td><td>Spring Boot 3.5, jakarta, Security 6, HttpClient 5</td><td class="num">4–6</td><td class="num">3–4</td><td class="num">7–10</td></tr>
+    <tr><td>4</td><td>Java 25</td><td class="num">1–2</td><td class="num">1–2</td><td class="num">2–4</td></tr>
+    <tr><td>5</td><td>Spring Boot 4.x, Jackson 3, Security 7, starter ใหม่</td><td class="num">4–6</td><td class="num">2–3</td><td class="num">6–9</td></tr>
+    <tr><td>–</td><td>เอกสาร, deploy checklist</td><td class="num">1–2</td><td class="num">–</td><td class="num">1–2</td></tr>
+    <tr class="total"><td colspan="4"><strong>รวม</strong></td><td class="num"><strong>32–48</strong></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s12">12. ติดตามความคืบหน้า</h2>
+<table>
+    <tr><th>Phase</th><th>เป้าหมาย</th><th>สถานะ</th><th>Branch / Tag</th><th>หมายเหตุ</th></tr>
+    <tr><td>0</td><td>เตรียมความพร้อม</td><td><span class="badge badge-progress">กำลังทำ</span></td><td><code>CR-Modernization</code> / <code>backend-boot21-j11-baseline</code></td><td>เริ่ม 14 ธ.ค. 2026 เสร็จ 5 จาก 8 ข้อ (1, 2, 6, 7, 8) ทำบางส่วน 2 ข้อ (3, 4) รอข้อมูลจาก SIT/UAT/PROD และ E2E หน้าจอหลัก (เสร็จ 4 จาก 15 หน้าจอ) รายละเอียดใน <code>aycap-consent-admin/Spec/Backend-Upgrade/Phase0-Baseline.md</code></td></tr>
+    <tr><td>1</td><td>Spring Boot 2.7.18 + Security ใหม่ (Java 11)</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>–</td><td></td></tr>
+    <tr><td>2</td><td>Java 21 บน Spring Boot 2.7.18</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>–</td><td></td></tr>
+    <tr><td>3</td><td>Spring Boot 3.5.x บน Java 21</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>–</td><td></td></tr>
+    <tr><td>4</td><td>Java 25</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>–</td><td></td></tr>
+    <tr><td>5</td><td>Spring Boot 4.x</td><td><span class="badge badge-pending">ยังไม่เริ่ม</span></td><td>–</td><td></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s13">13. แหล่งอ้างอิง</h2>
+<p>เปิดตรวจแล้ว:</p>
+<ul>
+    <li><a href="https://endoflife.date/spring-boot">endoflife.date – Spring Boot</a> (วันที่ release และวันสิ้นสุด support อัปเดต 1 ธ.ค. 2026)</li>
+    <li><a href="https://docs.spring.io/spring-boot/system-requirements.html">Spring Boot 4.2 – System Requirements</a></li>
+    <li><a href="https://docs.spring.io/spring-boot/4.1/system-requirements.html">Spring Boot 4.1 – System Requirements</a></li>
+    <li><a href="https://docs.spring.io/spring-boot/3.5/system-requirements.html">Spring Boot 3.5 – System Requirements</a></li>
+    <li><a href="https://docs.spring.io/spring-boot/docs/2.7.18/reference/html/getting-started.html#getting-started.system-requirements">Spring Boot 2.7.18 – System Requirements</a> (รองรับถึง Java 21)</li>
+    <li><a href="https://spring.io/blog/2025/02/13/support-policy-updates">Updates to Spring Support Policy (spring.io)</a></li>
+    <li><a href="https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/">Spring Boot 3.5.16 available now</a></li>
+    <li><a href="https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/">MyBatis Spring Boot Starter – requirements</a></li>
+    <li><a href="https://github.com/springdoc/springdoc-openapi">springdoc-openapi (v3 สำหรับ Spring Boot 4)</a></li>
+    <li><a href="https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide">Spring Boot 3.0 Migration Guide</a></li>
+    <li><a href="https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide">Spring Boot 4.0 Migration Guide</a> และ release notes ของ 4.1 และ 4.2</li>
+    <li><a href="https://docs.openrewrite.org/recipes/java/spring">OpenRewrite – Spring recipes</a></li>
+    <li><a href="https://openjdk.org/projects/jdk/25/">JDK 25 – JEP list</a></li>
+</ul>
+
+</div>
+</body>
+</html>
